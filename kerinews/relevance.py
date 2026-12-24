@@ -8,6 +8,8 @@ from .config import CATEGORIES, Matchers, first_match
 from .model import Item
 from .util import domain
 
+BUSINESS = "business"
+
 
 def keri_matches(text: str, m: Matchers) -> list[str]:
     """Return the terms that make *text* relevant to KERI; empty list means not relevant."""
@@ -67,6 +69,12 @@ def finalize(item: Item, m: Matchers, *, fixed_category: bool = False) -> Item:
     for sec in auto_sections(text, m):
         if sec not in item.sections:
             item.sections.append(sec)
+    if item.source_type not in m.business_skip:
+        names = [c.name for c in m.companies if c.mentioned(text)]
+        if names:
+            item.extra["companies"] = _dedupe(item.extra.get("companies", []) + names)
+        if (item.extra.get("companies") or first_match(m.business_topics, text)) and BUSINESS not in item.sections:
+            item.sections.append(BUSINESS)
     return item
 
 

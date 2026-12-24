@@ -30,6 +30,9 @@ sections:
   - id: sedi
     title: SEDI
     question: What happened with SEDI and KERI?
+  - id: business
+    title: Business news
+    question: What happened at companies that build on KERI?
   - id: standards
     title: Standards
     question: What changed in KERI standards drafts?
@@ -67,10 +70,12 @@ categories:
       'python', 'keripy', 'keria', 'signify', 'open[- ]source', 'github', 'tooling', 'test suite', 'conformance']
   organisational:
     label: Organisational
-    description: Foundation, governance, community, events, adoption, partnerships, policy, law and press.
+    description: Foundation, governance, community, events, adoption, partnerships, business, policy, law and press.
     keywords: ['foundation', 'member', 'board', 'governance', 'partner', 'launch', 'announce', 'funding', 'grant', 'conference',
       'kericonf', '\bevent\b', 'webinar', 'joins', 'appoint', 'legislat', '\blaw\b', '\bbill\b', 'policy', 'government', 'state of',
-      'regulat', 'charter', 'steering', 'ecosystem', 'adoption', 'pilot', 'interview', 'podcast', 'election', 'community', 'sedi']
+      'regulat', 'charter', 'steering', 'ecosystem', 'adoption', 'pilot', 'interview', 'podcast', 'election', 'community', 'sedi',
+      '\bcompan(y|ies)\b', 'customer', 'acqui(re|res|red|sition)', '\binvest', '\braises?\b', 'spins? out', 'spin-?off', 'start-?up',
+      'commercial', 'business', 'vlei issuer']
 
 # What counts as "about KERI". A text is relevant when it contains a strong term,
 # or the case-sensitive word KERI together with at least one context term.
@@ -194,6 +199,29 @@ feeds:
     sections: [videos, community]
     filter: none
     kind: video
+  # Company blogs (business news). `company` tags every post with that company.
+  - name: healthKERI
+    url: https://healthkeri.com/feed/
+    sections: [business, blogs]
+    filter: none
+    company: healthKERI
+  - name: Finema blog
+    url: https://finema.co/blog/rss.xml
+    sections: [business]
+    filter: none
+    company: Finema
+  - name: Human Colossus Foundation blog
+    url: https://humancolossus.foundation/blog?format=rss
+    sections: [business, blogs]
+    company: Human Colossus Foundation
+  - name: Makpar
+    url: https://www.makpar.com/feed/
+    sections: [business, blogs]
+    company: Makpar
+  - name: GuildOne
+    url: https://guild1.co/feed/
+    sections: [business, blogs]
+    company: GuildOne
   # Podcasts — only episodes that mention KERI are kept.
   - name: Identity at the Center
     url: https://anchor.fm/s/c5fefcc/podcast/rss
@@ -286,6 +314,110 @@ news:
     'fast company', 'the telegraph', 'the times', 'the independent', 'sky news', 'cbc', 'abc.net.au', 'dw.com', 'euronews',
     'al jazeera', 'nikkei', 'south china morning post', 'scmp', 'times of india', 'the hindu', 'faz', 'die zeit', 'el país',
     'afp', 'agence france-presse', 'dpa']
+
+# Business news: companies that build on KERI, from the KERI Foundation's industry collaborations page
+# (https://keri.foundation/collaborations/industry-collaborations/) and GLEIF's list of vLEI issuers
+# (https://www.gleif.org/en/organizational-identity/get-an-lei-vlei/get-a-vlei).
+business:
+  # Items from other sources that name a company or a topic are added to the section too, except items from these
+  # source types: meeting notes and repositories name companies all the time.
+  skip_source_types: [github, meeting, confluence, discord]
+  topics: ['vLEI issuer', 'qualified vLEI', '(?-i:\bQVIs?\b)']
+  # name   shown on the site; url: company website
+  # match  regex that recognises the company in titles and summaries (default: the name)
+  # search optional Google + Bing News query. A result is kept when it names the company (match) and, if `context`
+  #        is set, also contains a context term; results matching `exclude` are dropped. Google returns headlines only,
+  #        so for a name nobody else uses, `unique: true` keeps every Google result even when the headline doesn't
+  #        repeat the name (Bing's fuzzy results always need the name).
+  companies:
+    - name: healthKERI
+      url: https://healthkeri.com/
+      match: '\bhealth ?KERI\b'
+      search: '"healthKERI"'
+      unique: true
+    - name: Provenant
+      url: https://provenant.net/
+      match: '(?-i:\bProvenant\b)'
+      search: '"Provenant"'
+      context: ['vlei', 'gleif', 'keri', 'identit', 'verifiab', '\bcall', 'voice', 'telecom', 'credential', 'trust']
+      exclude: ['product passport', '(?-i:\bDPPs?\b)', '(?-i:\bESPR\b)', 'shackleton']   # Provenant (provenant.com), Amsterdam
+    - name: Veridian
+      url: https://veridian.id/
+      match: '(?-i:\bVeridian\b)'
+      search: '"Veridian" (vLEI OR Cardano OR GLEIF OR identity OR wallet OR credentials)'
+      context: ['vlei', 'gleif', 'cardano', 'keri', 'identit', 'credential', 'wallet', 'verifiab']
+      exclude: ['credit union', 'price prediction']
+    - name: Tessera Defense Systems
+      url: https://www.tesseradefense.com/
+      match: '(?-i:\bTessera\b)'
+      search: '"Tessera Defense Systems"'
+      context: ['defense systems', 'keri', 'identit', 'verifiab', '\bddil\b', 'tactical']
+      exclude: ['homeland security', '\bhlsq\b', 'biomx']   # Tessera Defense and Homeland Security Inc. (OTC: HLSQ)
+    - name: RootsID
+      url: https://www.linkedin.com/company/roots-id/
+      match: '\bRoots ?ID\b|\bDoulaID\b'
+      search: 'RootsID OR DoulaID'
+      unique: true
+    - name: Switchchord
+      url: https://www.switchchord.com/
+      search: '"Switchchord"'
+      unique: true
+    - name: Finema
+      url: https://finema.co/
+      match: '\bFinema\b'
+      search: '"Finema"'
+      unique: true
+    - name: Nuggets
+      url: https://www.nuggets.life/
+      match: '(?-i:\bNuggets\b)'
+      search: '"Nuggets" ("digital identity" OR "verifiable credentials" OR "self-sovereign" OR KYC) -Denver -NBA'
+      context: ['identit', 'credential', 'verifiab', '\bkyc\b', 'self-sovereign', 'ai agent', 'privacy']
+      exclude: ['denver', '\bnba\b', 'jokic', 'basketball', 'chicken']
+    - name: GuildOne
+      url: https://guild1.co/
+      match: '\bGuild ?One\b'
+      search: '"GuildOne"'
+      unique: true
+    - name: Landano
+      url: https://www.landano.io/
+      match: '(?-i:\bLandano\b)'
+      search: '"Landano"'
+      context: ['cardano', 'blockchain', 'keri', 'identit', 'real estate', 'property']
+    - name: vLEIDA
+      url: https://vleida.net/
+      search: '"vLEIDA"'
+      unique: true
+    - name: Bakobo
+      url: https://bakobo.com/
+      search: '"Bakobo"'
+      unique: true
+    # Recognised in KERI news, but not searched: their own news is rarely about KERI.
+    - name: Human Colossus Foundation
+      url: https://humancolossus.foundation/
+      match: 'Human Colossus'
+    - name: Makpar
+      url: https://www.makpar.com/
+    - name: Cardano Foundation
+      url: https://cardanofoundation.org/
+    # Other GLEIF-qualified vLEI issuers.
+    - name: TOPPAN Edge
+      url: https://www.edge.toppan.com/
+    - name: TradeGo
+      url: https://tradego.com/
+    - name: Global vLEI
+      url: https://globalvlei.com/
+      match: '(?-i:\bGlobal vLEI\b)|globalvlei'
+    - name: TrustAsia
+      url: https://www.trustasia.com/
+    - name: SHECA
+      url: https://static.sheca.com/vlei-web/
+      match: '(?-i:\bSHECA\b)'
+    - name: Certizen
+      url: https://www.certlei.com/
+      match: 'Certizen|CertLEI'
+    - name: CFCA
+      url: https://www.cfca.com.cn/
+      match: '(?-i:\bCFCA\b)'
 
 podcasts:
   itunes_terms: ['KERI identity', 'Key Event Receipt Infrastructure', 'vLEI', 'KERI Samuel Smith', 'did:webs', 'GLEIF vLEI', 'state endorsed digital identity']

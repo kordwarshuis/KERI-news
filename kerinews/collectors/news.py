@@ -12,7 +12,7 @@ import feedparser
 from .. import util
 from ..config import compile_all, first_match
 from ..model import Context, Item
-from ..relevance import finalize, is_mainstream, keri_matches
+from ..relevance import BUSINESS, finalize, is_mainstream, keri_matches
 
 GOOGLE = "https://news.google.com/rss/search"
 BING = "https://www.bing.com/news/search"
@@ -30,23 +30,35 @@ def make_item(ctx: Context, *, title: str, url: str, date: str | None, outlet: s
     matched = keri_matches(text, m)
     if query.get("require") and not first_match(compile_all(query["require"]), text):
         return None
+    company = query.get("company")
+    if company and not company.accepts(text, headline_only=engine == "Google News"):
+        return None
     sections = list(query.get("sections", []))
     if matched or not sections:
         sections.append("mainstream" if is_mainstream(outlet, outlet_url, m) else "news")
     if not matched:
         if not query.get("trust"):
             return None
-        matched = [f'search: {query["q"]}']
+        matched = [f"company: {company.name}" if company else f'search: {query["q"]}']
     return finalize(Item(
         id=news_id(title), title=title, url=url, date=date, source=engine, source_type="news", kind="article",
-        sections=sections, summary=summary, outlet=outlet, matched=matched), m)
+        sections=sections, summary=summary, outlet=outlet, matched=matched,
+        extra={"companies": [company.name]} if company else {}), m)
+
+
+def queries(ctx: Context, engine: str) -> list[dict]:
+    """The engine's configured queries plus one trusted query per company in the business section."""
+    configured = ctx.config.get("news", {}).get(engine, {}).get("queries", [])
+    companies = [{"q": c.search, "trust": True, "sections": [BUSINESS], "company": c}
+                 for c in ctx.matchers.companies if c.search]
+    return configured + companies
 
 
 def google(ctx: Context) -> list[Item]:
     cfg = ctx.config.get("news", {}).get("google", {})
     days = max(1, math.ceil((ctx.until - ctx.item_start()).total_seconds() / 86400))
     items = []
-    for query in cfg.get("queries", []):
+    for query in queries(ctx, "google"):
         url = util.with_query(GOOGLE, {"q": f'{query["q"]} when:{days}d', **cfg.get("params", {})})
         feed = feedparser.parse(util.fetch(url)[0])
         for entry in feed.entries:
@@ -69,9 +81,8 @@ def google(ctx: Context) -> list[Item]:
 
 
 def bing(ctx: Context) -> list[Item]:
-    cfg = ctx.config.get("news", {}).get("bing", {})
     items = []
-    for query in cfg.get("queries", []):
+    for query in queries(ctx, "bing"):
         url = util.with_query(BING, {"q": query["q"], "format": "rss", "qft": "sortbydate=\"1\""})
         feed = feedparser.parse(util.fetch(url)[0])
         for entry in feed.entries:

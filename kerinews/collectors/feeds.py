@@ -55,7 +55,7 @@ def collect_one(feed_cfg: dict, ctx: Context) -> list[Item]:
             source=feed_cfg["name"], source_type="feed", kind=feed_cfg.get("kind", "post"),
             sections=list(feed_cfg.get("sections", [])), category=feed_cfg.get("category", ""),
             summary=util.one_line(body, 360), author=entry.get("author", ""), outlet=feed_cfg["name"],
-            matched=matched), m))
+            matched=matched, extra={"companies": [feed_cfg["company"]]} if feed_cfg.get("company") else {}), m))
     return items
 
 

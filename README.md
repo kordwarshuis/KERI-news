@@ -1,6 +1,6 @@
 # KERI News
 
-A dashboard of what happened around [KERI](https://keri.foundation) (Key Event Receipt Infrastructure): code, specifications, meetings, community, Trust over IP, SEDI, podcasts, interviews, blogs and press coverage.
+A dashboard of what happened around [KERI](https://keri.foundation) (Key Event Receipt Infrastructure): code, specifications, meetings, community, Trust over IP, SEDI, companies building on KERI, podcasts, interviews, blogs and press coverage.
 
 **Live site:** <https://kordwarshuis.github.io/KERI-news/>
 
@@ -15,9 +15,10 @@ Every update run covers the period since the previous run. Each run is archived 
 | KERI Foundation community | What happened in the community? | [KERI-foundation-meetings](https://github.com/keri-foundation/KERI-foundation-meetings), keri.foundation and kericonf.com feeds, KERI Foundation repos, optional Discord stats |
 | Trust over IP | What happened at ToIP in relation to KERI? | ToIP blog, ToIP Confluence pages that mention KERI, `trustoverip` KERI repos |
 | SEDI | What happened with SEDI and KERI? | News searches and Confluence pages mentioning State-Endorsed Digital Identity |
+| Business news | What happened at companies that build on KERI? | Google News and Bing News searches per company, company blogs, and any other item that names a followed company (except meeting notes and repos) |
 | Standards | What changed in KERI standards drafts? | IETF Datatracker (`draft-ssmith-*`) |
 | Podcasts / Interviews / Videos | Are there new podcasts, interviews or talks? | Apple Podcasts search, feeds, optional YouTube Data API; anything mentioning an interview is cross-posted |
-| Blog posts | Are there new relevant blog posts? | Foundation and Medium tag feeds |
+| Blog posts | Are there new relevant blog posts? | Foundation, company and Medium tag feeds |
 | Security & identity news | Is KERI mentioned in important security and identity news? | Security and identity press feeds, scanned for KERI mentions; stories without a mention are shown as context with themes |
 | Mainstream news | Was KERI in the mainstream news? | Google News and Bing News searches, matched against a list of mainstream outlets |
 | Other coverage | Where else was KERI mentioned? | Trade press and Hacker News |
@@ -40,6 +41,7 @@ dist/                 the generated GitHub Pages site (not committed)
 - **Late-indexed items:** news searches and podcast directories often list items hours or days after their publication date. Item searches therefore overlap the previous run by 7 days (`lookback_days`); items already shown are skipped. GitHub counts and the security-press statistics use the exact period.
 - **No repeats:** item ids are remembered for 400 days, so an item appears in only one run. Confluence pages reappear when they get a new version.
 - **Relevance:** a text counts as KERI-related when it contains a strong term (e.g. *Key Event Receipt Infrastructure*, *vLEI*, *keripy*, *did:webs*) or the case-sensitive word *KERI* plus a context word such as *identity* or *cryptographic*. Names like *Keri Russell* are excluded. Each item shows the terms it matched.
+- **Companies:** `business.companies` in the config lists the companies followed (healthKERI, Provenant, Veridian, Tessera Defense Systems, the vLEI issuers, ...), taken from the KERI Foundation's [industry collaborations](https://keri.foundation/collaborations/industry-collaborations/) page and GLEIF's list of vLEI issuers. A company search result is kept even without a KERI mention, but only in Business news. Many names are shared with other firms (Provenant, Veridian, Tessera, Nuggets), so a result must name the company together with a `context` term, and `exclude` patterns drop known lookalikes. To follow a new company, add an entry with its `name`, `url`, and optionally `match`, `search`, `context` and `exclude`.
 - **AI (optional):** with an API key for any OpenAI-compatible chat-completions API (OpenAI, Microsoft Foundry / Azure OpenAI, OpenRouter, Mistral, Groq, ...) the run gets a digest per category with links to its sources, summaries of meeting notes (summary, decisions, action items) and better category labels. AI text is always labelled. Without a key the dashboard still works; categories then come from keywords. (GitHub Models, used in the first version, was [retired by GitHub on 30 July 2026](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/).)
 - **Failures are visible:** each run lists every source with its status, so a broken feed shows up on the dashboard instead of silently missing.
 

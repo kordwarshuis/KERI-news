@@ -667,7 +667,8 @@
    "source_type": "news",
    "kind": "article",
    "sections": [
-    "news"
+    "news",
+    "business"
    ],
    "category": "organisational",
    "summary": "",
@@ -690,7 +691,8 @@
    "source_type": "news",
    "kind": "article",
    "sections": [
-    "news"
+    "news",
+    "business"
    ],
    "category": "technical",
    "summary": "",
@@ -701,7 +703,10 @@
    ],
    "extra": {
     "category_by": "keywords",
-    "outlet_url": "https://www.healthdatamanagement.com"
+    "outlet_url": "https://www.healthdatamanagement.com",
+    "companies": [
+     "healthKERI"
+    ]
    }
   },
   {
@@ -734,7 +739,8 @@
    "source_type": "news",
    "kind": "article",
    "sections": [
-    "news"
+    "news",
+    "business"
    ],
    "category": "organisational",
    "summary": "Cardano price: The Foundation links verifiable credentials to accountable AI agents. Veridian's GLEIF qualification enables issuance through its existing wallet. The Cardano Foundation presented ...",
@@ -744,7 +750,11 @@
     "vLEI"
    ],
    "extra": {
-    "category_by": "keywords"
+    "category_by": "keywords",
+    "companies": [
+     "Veridian",
+     "Cardano Foundation"
+    ]
    }
   },
   {
@@ -779,7 +789,8 @@
    "source_type": "news",
    "kind": "article",
    "sections": [
-    "news"
+    "news",
+    "business"
    ],
    "category": "organisational",
    "summary": "",
@@ -790,7 +801,10 @@
    ],
    "extra": {
     "category_by": "keywords",
-    "outlet_url": "https://cryptobriefing.com"
+    "outlet_url": "https://cryptobriefing.com",
+    "companies": [
+     "Cardano Foundation"
+    ]
    }
   },
   {
@@ -802,7 +816,8 @@
    "source_type": "news",
    "kind": "article",
    "sections": [
-    "news"
+    "news",
+    "business"
    ],
    "category": "organisational",
    "summary": "",
@@ -813,7 +828,10 @@
    ],
    "extra": {
     "category_by": "keywords",
-    "outlet_url": "https://thepaypers.com"
+    "outlet_url": "https://thepaypers.com",
+    "companies": [
+     "Veridian"
+    ]
    }
   },
   {
@@ -907,7 +925,8 @@
    "source_type": "news",
    "kind": "article",
    "sections": [
-    "news"
+    "news",
+    "business"
    ],
    "category": "organisational",
    "summary": "",
@@ -918,7 +937,10 @@
    ],
    "extra": {
     "category_by": "keywords",
-    "outlet_url": "https://ffnews.com"
+    "outlet_url": "https://ffnews.com",
+    "companies": [
+     "Veridian"
+    ]
    }
   },
   {

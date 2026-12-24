@@ -27,6 +27,35 @@ def first_match(patterns: list[re.Pattern], text: str) -> str | None:
 
 
 @dataclass
+class Company:
+    name: str
+    url: str
+    match: re.Pattern
+    search: str = ""
+    context: list[re.Pattern] = field(default_factory=list)
+    exclude: list[re.Pattern] = field(default_factory=list)
+    unique: bool = False
+
+    @classmethod
+    def from_config(cls, c: dict[str, Any]) -> "Company":
+        return cls(name=c["name"], url=c.get("url", ""), match=re.compile(c.get("match") or re.escape(c["name"]), re.I),
+                   search=c.get("search", ""), context=compile_all(c.get("context")),
+                   exclude=compile_all(c.get("exclude")), unique=bool(c.get("unique")))
+
+    def mentioned(self, text: str) -> bool:
+        return bool(self.match.search(text)) and not first_match(self.exclude, text)
+
+    def accepts(self, text: str, *, headline_only: bool) -> bool:
+        """Whether a news search result is about this company. Google returns headlines only, so for a unique name
+        every Google result is kept; otherwise the name, plus a context term when configured, must be in the text."""
+        if first_match(self.exclude, text):
+            return False
+        if self.unique and headline_only:
+            return True
+        return self.mentioned(text) and (not self.context or bool(first_match(self.context, text)))
+
+
+@dataclass
 class Matchers:
     strong: list[re.Pattern]
     keri_word: re.Pattern
@@ -36,6 +65,9 @@ class Matchers:
     category_keywords: dict[str, list[re.Pattern]]
     themes: dict[str, list[re.Pattern]]
     mainstream: list[str]
+    companies: list[Company] = field(default_factory=list)
+    business_topics: list[re.Pattern] = field(default_factory=list)
+    business_skip: frozenset[str] = frozenset()
 
 
 @dataclass
@@ -46,6 +78,7 @@ class Config:
 
     def __post_init__(self) -> None:
         rel = self.data.get("relevance", {})
+        biz = self.data.get("business") or {}
         self.matchers = Matchers(
             strong=compile_all(rel.get("strong")),
             keri_word=re.compile(rel.get("keri_word", r"(?-i:\bKERI\b)"), re.I),
@@ -55,6 +88,9 @@ class Config:
             category_keywords={k: compile_all(v.get("keywords")) for k, v in self.data.get("categories", {}).items()},
             themes={k: compile_all(v) for k, v in (self.data.get("security", {}).get("themes") or {}).items()},
             mainstream=[m.lower() for m in self.data.get("news", {}).get("mainstream_outlets", [])],
+            companies=[Company.from_config(c) for c in biz.get("companies") or []],
+            business_topics=compile_all(biz.get("topics")),
+            business_skip=frozenset(biz.get("skip_source_types") or []),
         )
 
     def get(self, key: str, default: Any = None) -> Any:

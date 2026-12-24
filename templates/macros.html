@@ -7,13 +7,14 @@
 {%- endmacro %}
 
 {% macro item_card(item, cfg, section_id) %}
-<li class="item" id="{{ section_id }}-{{ item.id }}" data-category="{{ item.category }}" data-search="{{ (item.title ~ ' ' ~ item.summary ~ ' ' ~ item.source ~ ' ' ~ item.outlet)|lower }}">
+<li class="item" id="{{ section_id }}-{{ item.id }}" data-category="{{ item.category }}" data-search="{{ (item.title ~ ' ' ~ item.summary ~ ' ' ~ item.source ~ ' ' ~ item.outlet ~ ' ' ~ (item.extra.get('companies') or [])|join(' '))|lower }}">
   <div class="item-meta">
     {{ category_badge(item.category, cfg) }}
     <span class="kind">{{ item.kind }}</span>
     {% if item.extra.get('status') in ('cancelled', 'canceled', 'postponed') %}<span class="badge warn">{{ item.extra.status }}</span>{% endif %}
     {% if item.date %}<time datetime="{{ item.date }}">{{ item.date|date }}</time>{% endif %}
     <span class="source">{{ item.outlet or item.source }}</span>
+    {% for c in item.extra.get('companies') or [] %}<span class="badge company" title="Company">{{ c }}</span>{% endfor %}
     {% set others = item.sections|reject('equalto', section_id)|list %}
     {% if others %}<span class="also">also in {% for s in others %}<a href="#{{ s }}">{{ s }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
   </div>

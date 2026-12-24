@@ -137,6 +137,9 @@ details ul { margin: 4px 0; padding-left: 18px; font-size: .9rem; }
 .badge.cat-organisational { background: var(--organisational); }
 .badge.new { background: var(--accent); }
 .badge.warn { background: var(--fail); }
+.badge.company { background: transparent; color: var(--ink); border: 1px solid var(--accent); font-weight: 600; }
+a.chip-static { text-decoration: none; }
+a.chip-static:hover { text-decoration: underline; }
 
 .table-wrap { overflow-x: auto; background: var(--card); border-radius: var(--radius); border: 1px solid var(--line); margin-bottom: 14px; }
 table { width: 100%; border-collapse: collapse; font-size: .92rem; }

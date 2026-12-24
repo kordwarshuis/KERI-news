@@ -82,6 +82,12 @@
     <p class="question">{{ sec.question }} <strong>{{ sec.glance }}</strong></p>
   </header>
 
+  {% if sec.id == 'business' and companies %}
+  <details class="eco"><summary>Companies followed ({{ companies|length }})</summary>
+    <p>{% for c in companies %}{% if c.url %}<a class="chip-static" href="{{ c.url }}" rel="noopener">{{ c.name }}</a>{% else %}<span class="chip-static">{{ c.name }}</span>{% endif %}{% endfor %}</p>
+  </details>
+  {% endif %}
+
   {% if sec.id == 'github' and run.github %}
     {% set gh = run.github %}
     {% if gh.active_repos %}

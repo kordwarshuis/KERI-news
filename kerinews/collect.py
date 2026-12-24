@@ -122,6 +122,8 @@ def merge(items: list[Item]) -> list[Item]:
             kept = by_key[key]
             kept.sections = list(dict.fromkeys(kept.sections + item.sections))
             kept.matched = list(dict.fromkeys(kept.matched + item.matched))
+            if item.extra.get("companies"):
+                kept.extra["companies"] = list(dict.fromkeys(kept.extra.get("companies", []) + item.extra["companies"]))
             kept.summary = kept.summary or item.summary
             kept.outlet = kept.outlet or item.outlet
             continue

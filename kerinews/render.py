@@ -90,6 +90,10 @@ def glance(section: dict, run: dict, items: list[dict]) -> str:
                 else f"No new posts; {util_plural(n, 'meeting')} scheduled next.")
     if sid == "mainstream":
         return f"Yes — {util_plural(len(items), 'article')}." if items else "No mainstream coverage found."
+    if sid == "business" and items:
+        named = Counter(c for i in items for c in (i.get("extra") or {}).get("companies", []))
+        top = ", ".join(f"{name} ({n})" for name, n in named.most_common(4))
+        return f"{util_plural(len(items), 'new item')}" + (f" · {top}" if top else "") + "."
     return f"{util_plural(len(items), 'new item')}." if items else "Nothing new found."
 
 
@@ -111,7 +115,9 @@ def run_view(run: dict[str, Any], config: Config) -> dict[str, Any]:
             "repos": [r for r in gh_rows if r.get("category") == cat],
             "bullets": (run.get("digest") or {}).get(cat) or [], "top": cat_items[:6],
         })
-    return {"run": run, "summary": run_summary(run), "sections": sections, "categories": categories}
+    companies = [{"name": c.name, "url": c.url} for c in config.matchers.companies]
+    return {"run": run, "summary": run_summary(run), "sections": sections, "categories": categories,
+            "companies": companies}
 
 
 def _prepare_out(out: Path) -> None:

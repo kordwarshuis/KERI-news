@@ -1,7 +1,7 @@
 import unittest
 from types import SimpleNamespace
 
-from kerinews.collectors.news import make_item
+from kerinews.collectors.news import make_item, queries
 from kerinews.config import load_config
 from kerinews.model import Item
 from kerinews.relevance import finalize, is_mainstream, keri_matches
@@ -61,6 +61,45 @@ class MainstreamTest(unittest.TestCase):
         self.assertEqual(sections("States team up to expand digital ID capabilities", sedi), ["sedi"])
         self.assertEqual(sections("Utah picks KERI for state-endorsed digital identity", sedi), ["sedi", "mainstream"])
         self.assertIn("mainstream", sections("Exchange adopts vLEI", {"q": "vLEI GLEIF", "trust": True}))
+
+
+class BusinessTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        config = load_config()
+        cls.m = config.matchers
+        cls.ctx = SimpleNamespace(matchers=cls.m, config=config)
+        cls.google = {q["company"].name: q for q in queries(cls.ctx, "google") if q.get("company")}
+
+    def result(self, company, title, summary="", engine="Google News"):
+        return make_item(self.ctx, title=title, url="https://example.com/x", date=None, outlet="Example",
+                         summary=summary, query=self.google[company], engine=engine)
+
+    def test_company_result_without_keri_goes_to_business_only(self):
+        item = self.result("Veridian", "Cardano Foundation spins out Veridian identity unit")
+        self.assertEqual(item.sections, ["business"])
+        self.assertEqual(item.extra["companies"], ["Veridian", "Cardano Foundation"])
+        self.assertIn("news", self.result("Provenant", "Provenant brings vLEI to branded calling").sections)
+
+    def test_lookalike_companies_are_rejected(self):
+        self.assertIsNone(self.result("Provenant", "Shackleton adopts Provenant digital passports ahead of EU rules"))
+        self.assertIsNone(self.result("Provenant", "Provenant de Lyon, le train arrive en retard"))
+        self.assertIsNone(self.result("Tessera Defense Systems", "Tessera Defense and Homeland Security Inc. files 8-K"))
+        self.assertIsNone(self.result("Veridian", "Veridian Credit Union adds a digital wallet"))
+
+    def test_unique_names_trust_google_headlines_but_not_bing(self):
+        title = "Healthcare's quantum warning starts with a question of identity"
+        self.assertEqual(self.result("healthKERI", title).extra["companies"], ["healthKERI"])
+        self.assertIsNone(self.result("healthKERI", title, summary="Hospitals face new risks.", engine="Bing News"))
+
+    def test_keri_items_naming_a_company_are_cross_posted_except_meetings(self):
+        def item(source_type):
+            return finalize(Item(id=source_type, title="GLEIF qualifies Veridian as a vLEI issuer", url="u", date=None,
+                                 source="s", source_type=source_type, kind="post", sections=["blogs"]), self.m)
+
+        self.assertIn("business", item("feed").sections)
+        self.assertEqual(item("feed").extra["companies"], ["Veridian"])
+        self.assertNotIn("business", item("meeting").sections)
 
 
 if __name__ == "__main__":
