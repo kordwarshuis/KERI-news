@@ -45,6 +45,7 @@
   <div class="glance-grid">
     {% for sec in sections %}
     <a class="glance-card {% if not sec.count and sec.id != 'github' %}empty{% endif %}" href="#{{ sec.id }}">
+      <span class="t">{{ sec.title }}</span>
       <span class="q">{{ sec.question }}</span>
       <span class="a">{{ sec.glance }}</span>
       {% if sec.entries %}<span class="first">{{ sec.entries[0].title|truncate(90) }}</span>{% endif %}
