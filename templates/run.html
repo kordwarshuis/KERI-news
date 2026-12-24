@@ -169,7 +169,7 @@
 
 <section class="section" id="sources">
   <header class="section-head"><h2>Sources</h2>
-    <p class="question">Generated {{ run.generated_at|datetime }} · trigger: {{ run.trigger }}{% if run.ai %} · AI: {% if run.ai.calls %}{{ run.ai.model }} ({{ run.ai.calls }} calls){% else %}not used{% endif %}{% if run.ai.error %} — <span class="muted">{{ run.ai.error|truncate(160) }}</span>{% endif %}{% endif %}</p>
+    <p class="question">Generated {{ run.generated_at|datetime }} · trigger: {{ run.trigger }}{% if run.ai %} · AI: {% if run.ai.calls %}{{ run.ai.model }} ({{ run.ai.calls|plural("call") }}){% else %}not used{% endif %}{% if run.ai.error %} — <span class="muted">{{ run.ai.error|truncate(160) }}</span>{% endif %}{% endif %}</p>
   </header>
   <div class="table-wrap">
   <table class="sources">
