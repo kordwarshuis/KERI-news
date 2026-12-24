@@ -9,6 +9,7 @@ import re
 from typing import Any
 
 from . import util
+from .config import CATEGORIES
 
 DEFAULT_ENDPOINT = "https://api.openai.com/v1/chat/completions"
 
@@ -21,13 +22,13 @@ Use empty lists when the notes contain nothing for a field. Do not invent names,
 DIGEST_PROMPT = """You are the editor of "KERI News", a dashboard on everything happening around KERI
 (Key Event Receipt Infrastructure) and its ecosystem. Write a digest of the period using ONLY the numbered input lines.
 Group bullets into:
-- technical: specifications, protocol design, cryptography, research, standards work
-- programmatic: code and software — commits, pull requests, releases, implementations
-- organisational: foundation, governance, community, meetings, events, partnerships, policy/law, press coverage
+- technical: specifications, protocol design, cryptography, research, standards work, and the code and software that
+  implements them — commits, pull requests, releases, implementations
+- organisational: foundation, governance, community, meetings, events, partnerships, adoption, policy/law, press coverage
 Return a JSON object: {"headline": "one sentence capturing the period",
-"technical": [{"text": "...", "refs": [line numbers]}], "programmatic": [...], "organisational": [...],
+"technical": [{"text": "...", "refs": [line numbers]}], "organisational": [...],
 "watch": [{"text": "upcoming or unresolved things worth watching", "refs": [...]}]}.
-At most 6 bullets per group, each under 35 words, concrete (name repos, specs, meetings, outlets). Every bullet must cite
+At most 8 bullets per group, each under 35 words, concrete (name repos, specs, meetings, outlets). Every bullet must cite
 the line numbers it is based on. Leave a group empty rather than speculate."""
 
 DISCORD_PROMPT = """Summarise what a developer community discussed on Discord in this period, in 3-6 short bullets of
@@ -35,10 +36,10 @@ topics (no usernames, no quotes, no personal data). Return JSON: {"topics": ["..
 
 CLASSIFY_PROMPT = """Classify each numbered item from a KERI (Key Event Receipt Infrastructure) news dashboard into exactly
 one category:
-- technical: specifications, protocol design, cryptography, security research, standards
-- programmatic: code and software — implementations, releases, SDKs, developer tooling, products being built
+- technical: specifications, protocol design, cryptography, security research, standards, and code and software —
+  implementations, releases, SDKs, developer tooling, products being built
 - organisational: foundations, governance, community, events, partnerships, business adoption, policy and law
-Return JSON: {"categories": {"<number>": "technical" | "programmatic" | "organisational"}}."""
+Return JSON: {"categories": {"<number>": "technical" | "organisational"}}."""
 
 
 UNSUPPORTED = re.compile(r"unsupported|not supported|max_tokens|temperature|response_format", re.I)
@@ -120,7 +121,7 @@ class AI:
         if not out or not isinstance(out.get("headline"), str) or not out["headline"].strip():
             return None
         result = {"headline": out["headline"].strip()}
-        for key in ("technical", "programmatic", "organisational", "watch"):
+        for key in (*CATEGORIES, "watch"):
             bullets = []
             for b in _list(out.get(key)):
                 if isinstance(b, str) and b.strip():
@@ -128,7 +129,7 @@ class AI:
                 elif isinstance(b, dict) and isinstance(b.get("text"), str) and b["text"].strip():
                     refs = [int(str(r).strip()) for r in _list(b.get("refs")) if str(r).strip().isdecimal()]
                     bullets.append({"text": b["text"].strip(), "refs": refs})
-            result[key] = bullets[:6]
+            result[key] = bullets[:8]
         return result
 
     def discord(self, texts: list[str]) -> list[str]:
@@ -144,7 +145,7 @@ class AI:
         cats = (out or {}).get("categories")
         if not isinstance(cats, dict):
             return {}
-        valid = {"technical", "programmatic", "organisational"}
+        valid = set(CATEGORIES)
         labels = {}
         for k, v in cats.items():
             v = v.strip().lower() if isinstance(v, str) else None

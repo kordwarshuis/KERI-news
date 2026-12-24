@@ -20,7 +20,7 @@
    "sections": [
     "github"
    ],
-   "category": "programmatic",
+   "category": "technical",
    "summary": "Tagging @pfeairheller @SmithSamuelM @kentbull @ryan-hansen @arilieb @KeaxD (and if there were others on the call, please help me know who) On this week's maintainers call we talked for a long time about a tension that AI has created. It's now cheap to produce a lot of code quickly, but the scarcest…",
    "author": "dhh1128",
    "outlet": "",
@@ -229,7 +229,7 @@
     "community",
     "meetings"
    ],
-   "category": "programmatic",
+   "category": "technical",
    "summary": "",
    "author": "",
    "outlet": "",
@@ -277,7 +277,7 @@
    "sections": [
     "github"
    ],
-   "category": "programmatic",
+   "category": "technical",
    "summary": "Anonymous tips about identifiers, posted on Cardano for a fee and held in wallets",
    "author": "",
    "outlet": "",
@@ -304,7 +304,7 @@
    "sections": [
     "github"
    ],
-   "category": "programmatic",
+   "category": "technical",
    "summary": "Open a CIP-45 link to a KERI wallet from a terminal: show a QR code, get the identifier or a signature as JSON",
    "author": "",
    "outlet": "",
@@ -669,7 +669,7 @@
    "sections": [
     "news"
    ],
-   "category": "programmatic",
+   "category": "technical",
    "summary": "",
    "author": "",
    "outlet": "Health Data Management",
@@ -933,7 +933,7 @@
    "sections": [
     "github"
    ],
-   "category": "programmatic",
+   "category": "technical",
    "summary": "Issue credentials for ceremonies an automated oracle can judge, such as proving control of an email address. Prototype.",
    "author": "",
    "outlet": "",
@@ -953,7 +953,7 @@
    "sections": [
     "github"
    ],
-   "category": "programmatic",
+   "category": "technical",
    "summary": "A local browser wallet over heti, written as demoware for the SEDI Summit.",
    "author": "",
    "outlet": "",
@@ -973,7 +973,7 @@
    "sections": [
     "github"
    ],
-   "category": "programmatic",
+   "category": "technical",
    "summary": "Verify ISO 18013-5 mdocs, with an evidence record naming every check that ran. Kotlin library and CLI.",
    "author": "",
    "outlet": "",
@@ -993,7 +993,7 @@
    "sections": [
     "github"
    ],
-   "category": "programmatic",
+   "category": "technical",
    "summary": "Mint EU-consumable SD-JWT VC, mDoc and W3C VC derivatives from KERI/ACDC evidence, and verify them coming back.",
    "author": "",
    "outlet": "",
@@ -1013,7 +1013,7 @@
    "sections": [
     "github"
    ],
-   "category": "programmatic",
+   "category": "technical",
    "summary": "A disposable X.509 demo authority whose certificates are sealed in a KERI key history.",
    "author": "",
    "outlet": "",
@@ -1033,7 +1033,7 @@
    "sections": [
     "github"
    ],
-   "category": "programmatic",
+   "category": "technical",
    "summary": "Participate in a KERI/ACDC verifiable ecosystem — issue, prove and verify. Wraps keripy in higher-level interfaces and adds some perf/scale optimizations.",
    "author": "",
    "outlet": "",
@@ -2418,7 +2418,7 @@
     ],
     "new": false,
     "created": "2021-06-09T16:01:34Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -2672,7 +2672,7 @@
     "discussions": [],
     "new": false,
     "created": "2026-10-01T17:19:28Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -2903,7 +2903,7 @@
     "discussions": [],
     "new": true,
     "created": "2026-11-30T16:40:48Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -3064,7 +3064,7 @@
     "discussions": [],
     "new": false,
     "created": "2026-11-12T19:38:52Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -3205,7 +3205,7 @@
     "discussions": [],
     "new": false,
     "created": "2024-08-20T10:59:58Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -3331,7 +3331,7 @@
     "discussions": [],
     "new": false,
     "created": "2026-10-15T05:49:50Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -3562,7 +3562,7 @@
     "discussions": [],
     "new": true,
     "created": "2026-11-30T16:56:44Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -3674,7 +3674,7 @@
     "discussions": [],
     "new": true,
     "created": "2026-12-01T00:34:12Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -3779,7 +3779,7 @@
     "discussions": [],
     "new": true,
     "created": "2026-12-01T01:07:26Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -3891,7 +3891,7 @@
     "discussions": [],
     "new": true,
     "created": "2026-12-01T01:07:39Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -3996,7 +3996,7 @@
     "discussions": [],
     "new": true,
     "created": "2026-11-30T16:56:31Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -4067,7 +4067,7 @@
     "discussions": [],
     "new": false,
     "created": "2023-01-26T05:01:19Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -4145,7 +4145,7 @@
     "discussions": [],
     "new": false,
     "created": "2026-02-28T18:18:23Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -4251,7 +4251,7 @@
     "discussions": [],
     "new": false,
     "created": "2021-10-20T17:56:48Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -4353,7 +4353,7 @@
     "discussions": [],
     "new": false,
     "created": "2026-03-19T20:38:59Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -4511,7 +4511,7 @@
     "discussions": [],
     "new": false,
     "created": "2022-12-20T22:34:58Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -4563,7 +4563,7 @@
     "discussions": [],
     "new": false,
     "created": "2026-03-19T14:05:14Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -4628,7 +4628,7 @@
     "discussions": [],
     "new": false,
     "created": "2026-10-28T21:36:15Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -4684,7 +4684,7 @@
     "discussions": [],
     "new": false,
     "created": "2026-04-03T22:46:31Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -4807,7 +4807,7 @@
     "discussions": [],
     "new": false,
     "created": "2026-02-28T18:21:39Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -4862,7 +4862,7 @@
     "discussions": [],
     "new": false,
     "created": "2026-09-08T15:57:28Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -4900,7 +4900,7 @@
     "discussions": [],
     "new": false,
     "created": "2024-11-07T20:31:37Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -5032,7 +5032,7 @@
     "discussions": [],
     "new": false,
     "created": "2022-07-12T15:56:48Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -5066,7 +5066,7 @@
     "discussions": [],
     "new": false,
     "created": "2022-10-22T17:43:06Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -5158,7 +5158,7 @@
     "discussions": [],
     "new": false,
     "created": "2026-08-25T19:17:40Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -5187,7 +5187,7 @@
     "discussions": [],
     "new": false,
     "created": "2026-03-17T23:46:24Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -5217,7 +5217,7 @@
     "discussions": [],
     "new": false,
     "created": "2026-02-28T20:55:07Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -5247,7 +5247,7 @@
     "discussions": [],
     "new": false,
     "created": "2026-02-28T20:54:17Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -5301,7 +5301,7 @@
     "discussions": [],
     "new": false,
     "created": "2026-09-25T16:06:24Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]
@@ -5370,7 +5370,7 @@
     "discussions": [],
     "new": false,
     "created": "2023-01-09T19:51:28Z",
-    "category": "programmatic",
+    "category": "technical",
     "sections": [
      "github"
     ]

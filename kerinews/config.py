@@ -11,7 +11,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG = ROOT / "config" / "sources.yaml"
-CATEGORIES = ("technical", "programmatic", "organisational")
+CATEGORIES = ("technical", "organisational")
 
 
 def compile_all(patterns: list[str] | None) -> list[re.Pattern]:

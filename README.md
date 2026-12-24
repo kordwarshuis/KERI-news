@@ -22,7 +22,7 @@ Every update run covers the period since the previous run. Each run is archived 
 | Mainstream news | Was KERI in the mainstream news? | Google News and Bing News searches, matched against a list of mainstream outlets |
 | Other coverage | Where else was KERI mentioned? | Trade press and Hacker News |
 
-Every item is also labelled **Technical** (specs, protocol, research), **Programmatic** (code and software) or **Organisational** (foundation, governance, community, events, policy, press). The dashboard can be filtered by these categories and searched.
+Every item is also labelled **Technical** (specs, protocol, research, standards, and the code and software that implement them) or **Organisational** (foundation, governance, community, events, adoption, policy, press). The dashboard can be filtered by these categories and searched.
 
 ## How it works
 

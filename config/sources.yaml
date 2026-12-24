@@ -58,19 +58,16 @@ sections:
 categories:
   technical:
     label: Technical
-    description: Specifications, protocol design, cryptography, research and standards.
+    description: Specifications, protocol design, cryptography, research and standards, and the code that implements them — commits, pull requests, releases and implementations.
     keywords: ['\bspec(ification)?s?\b', 'protocol', 'cryptograph', 'algorithm', 'standard', '\bdraft\b', '\bietf\b', '\brfc\b',
       'architecture', 'pre-?rotation', 'key rotation', 'witness', 'watcher', '\bcesr\b', '\bacdc\b', '\bsaid\b', '\boobi\b',
-      '\bipex\b', 'post-quantum', 'quantum', 'threat model', 'security analysis', 'normative', 'did method', 'did:webs', 'schema', 'research', 'paper']
-  programmatic:
-    label: Programmatic
-    description: Code and software — commits, pull requests, releases and implementations.
-    keywords: ['release', '\bv\d+\.\d+', '\bsdk\b', 'library', 'implementation', '\bcode\b', 'pull request', '\bmerge',
+      '\bipex\b', 'post-quantum', 'quantum', 'threat model', 'security analysis', 'normative', 'did method', 'did:webs', 'schema', 'research', 'paper',
+      'release', '\bv\d+\.\d+', '\bsdk\b', 'library', 'implementation', '\bcode\b', 'pull request', '\bmerge',
       '\bcommit', '\bbug', '\bfix', 'refactor', '\bapi\b', 'deploy', 'docker', '\bnpm\b', 'pypi', '\brust\b', 'typescript',
       'python', 'keripy', 'keria', 'signify', 'open[- ]source', 'github', 'tooling', 'test suite', 'conformance']
   organisational:
     label: Organisational
-    description: Foundation, governance, community, events, partnerships, policy and law.
+    description: Foundation, governance, community, events, adoption, partnerships, policy, law and press.
     keywords: ['foundation', 'member', 'board', 'governance', 'partner', 'launch', 'announce', 'funding', 'grant', 'conference',
       'kericonf', '\bevent\b', 'webinar', 'joins', 'appoint', 'legislat', '\blaw\b', '\bbill\b', 'policy', 'government', 'state of',
       'regulat', 'charter', 'steering', 'ecosystem', 'adoption', 'pilot', 'interview', 'podcast', 'election', 'community', 'sedi']
@@ -119,12 +116,10 @@ github:
       include: '^(vvp|pcw|cesrview|doc-signing-web-app|au-issuance-tool|public-schema|origin-docs|origin-community)$'
     - org: healthKERI
   repos: []
-  # First matching rule wins; otherwise "programmatic".
+  # First matching rule wins; otherwise "technical".
   category_rules:
     - match: '(^|/)(website|kericonf-site|board|KERI-foundation-meetings|\.github.*|LF-DT|KERICONF\d*|MINIKERICONF\d*|market-community|setup|recordings-and-subtitles|CONF\d+-subtitles|governance|abtest-valueprops)$'
       category: organisational
-    - match: 'spec|specification|glossary|ietf-|/keri$|/vLEI-EGF|/sedi$|vlei-trainings|whitepaper|-docs$|/docs$'
-      category: technical
   repo_sections:
     - match: '^keri-foundation/sedi$'
       sections: [sedi]
@@ -162,7 +157,7 @@ kf_meetings:
   series_category:
     kswg: technical
     didwebs: technical
-    implementers: programmatic
+    implementers: technical
     kfmca: organisational
     setup: organisational
     management: organisational

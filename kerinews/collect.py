@@ -11,7 +11,7 @@ from typing import Any, Callable
 from . import __version__, archive, util
 from .ai import AI, digest_listing
 from .collectors import community, confluence, feeds, github, media, news
-from .config import Config
+from .config import CATEGORIES, Config
 from .model import Context, Item
 
 SOURCES: list[tuple[str, str, Callable[[Context], list[Item]]]] = [
@@ -225,7 +225,7 @@ def ai_digest(ai: AI, run: dict[str, Any], items: list[Item]) -> None:
     listing, refs = digest_listing(run)
     digest = ai.digest(listing)
     if digest:
-        for key in ("technical", "programmatic", "organisational", "watch"):
+        for key in (*CATEGORIES, "watch"):
             for bullet in digest.get(key, []):
                 bullet["links"] = [refs[r] for r in bullet.pop("refs", []) if r in refs][:4]
     run["digest"] = digest

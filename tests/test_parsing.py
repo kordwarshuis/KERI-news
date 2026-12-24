@@ -58,20 +58,20 @@ class AITest(unittest.TestCase):
         self.assertIsNone(parse_json("no json here"))
 
     def test_classify_keeps_only_valid_labels(self):
-        ai = StubAI({"categories": {"1": "technical", "2": "marketing", "3": "organisational", "9": "technical"}})
-        self.assertEqual(ai.classify(["spec", "ad", "board"]), {0: "technical", 2: "organisational"})
+        ai = StubAI({"categories": {"1": "technical", "2": "programmatic", "3": "organisational", "9": "technical"}})
+        self.assertEqual(ai.classify(["spec", "code", "board"]), {0: "technical", 2: "organisational"})
 
     def test_malformed_model_output_is_ignored_not_fatal(self):
         self.assertEqual(StubAI({"categories": ["technical", "organisational"]}).classify(["a", "b"]), {})
         self.assertEqual(StubAI({"categories": {"1": ["technical"], "2": " Technical "}}).classify(["a", "b"]),
                          {1: "technical"})
-        digest = StubAI({"headline": "Week", "technical": [{"text": "Spec", "refs": 3}], "watch": "Nothing notable",
-                         "programmatic": {"text": "x"}, "organisational": [{"text": "Board", "refs": ["²", "2"]}]}
-                        ).digest("listing")
-        self.assertEqual(digest["technical"], [{"text": "Spec", "refs": [3]}])
+        digest = StubAI({"headline": "Week", "technical": [{"text": "Spec", "refs": 3}, {"text": "Board", "refs": ["²", "2"]}],
+                         "watch": "Nothing notable", "organisational": {"text": "x"},
+                         "programmatic": [{"text": "Code", "refs": [1]}]}).digest("listing")
+        self.assertEqual(digest["technical"], [{"text": "Spec", "refs": [3]}, {"text": "Board", "refs": [2]}])
         self.assertEqual(digest["watch"], [{"text": "Nothing notable", "refs": []}])
-        self.assertEqual(digest["programmatic"], [])
-        self.assertEqual(digest["organisational"], [{"text": "Board", "refs": [2]}])
+        self.assertEqual(digest["organisational"], [])
+        self.assertNotIn("programmatic", digest)
         self.assertIsNone(StubAI({"headline": {"text": "x"}}).digest("listing"))
         meeting = StubAI({"summary": "Met", "decisions": "None", "topics": {"a": 1}}).meeting("m", "notes")
         self.assertEqual((meeting["decisions"], meeting["topics"]), (["None"], []))
@@ -113,7 +113,7 @@ class AITest(unittest.TestCase):
     def test_digest_refs_point_at_listed_links(self):
         run = {"window": {"since": "2026-12-01T00:00:00Z", "until": "2026-12-08T00:00:00Z"},
                "github": {"active_repos": [{"repo": "WebOfTrust/keripy", "url": "https://github.com/WebOfTrust/keripy",
-                                            "category": "programmatic", "commits": 3, "merged_prs": [], "opened_issues": [],
+                                            "category": "technical", "commits": 3, "merged_prs": [], "opened_issues": [],
                                             "releases": []}]},
                "items": [{"kind": "article", "title": "vLEI news", "url": "https://n.example/1", "sections": ["news"],
                           "category": "organisational", "source": "Google News", "outlet": "Example", "summary": ""}]}

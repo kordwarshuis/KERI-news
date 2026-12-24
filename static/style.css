@@ -7,7 +7,6 @@
   --muted: #5d5a6e;
   --line: #ead9c2;
   --technical: #0450a8;
-  --programmatic: #5f7c2f;
   --organisational: #7b3f8c;
   --ok: #2f7d32;
   --fail: #b3261e;
@@ -73,8 +72,6 @@ h5 { margin: 10px 0 4px; font-size: .85rem; text-transform: uppercase; letter-sp
 .chip.active { background: var(--ink); color: #fff; }
 .chip-technical { border-color: var(--technical); color: var(--technical); }
 .chip-technical.active { background: var(--technical); color: #fff; }
-.chip-programmatic { border-color: var(--programmatic); color: var(--programmatic); }
-.chip-programmatic.active { background: var(--programmatic); color: #fff; }
 .chip-organisational { border-color: var(--organisational); color: var(--organisational); }
 .chip-organisational.active { background: var(--organisational); color: #fff; }
 #search { font: inherit; padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); min-width: 260px; }
@@ -97,7 +94,6 @@ h5 { margin: 10px 0 4px; font-size: .85rem; text-transform: uppercase; letter-sp
 .cat-col h3 small { font-weight: 500; color: var(--muted); font-size: .8rem; }
 .cat-col p.muted { font-size: .88rem; margin-top: 0; }
 .cat-border-technical { border-top-color: var(--technical); }
-.cat-border-programmatic { border-top-color: var(--programmatic); }
 .cat-border-organisational { border-top-color: var(--organisational); }
 .bullets { padding-left: 18px; margin: 8px 0 0; }
 .bullets li { margin-bottom: 6px; }
@@ -130,7 +126,6 @@ details ul { margin: 4px 0; padding-left: 18px; font-size: .9rem; }
 
 .badge { display: inline-block; font-size: .7rem; font-weight: 700; border-radius: 999px; padding: 1px 9px; color: #fff; background: var(--ink); }
 .badge.cat-technical { background: var(--technical); }
-.badge.cat-programmatic { background: var(--programmatic); }
 .badge.cat-organisational { background: var(--organisational); }
 .badge.new { background: var(--accent); }
 .badge.warn { background: var(--fail); }

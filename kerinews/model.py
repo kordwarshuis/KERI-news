@@ -19,7 +19,7 @@ class Item:
     source_type: str            # github | confluence | feed | news | podcast | ietf | meeting | discord | youtube
     kind: str                   # release | pr | repo | discussion | meeting | page | post | episode | article | video | draft | event
     sections: list[str]
-    category: str = ""          # technical | programmatic | organisational
+    category: str = ""          # technical | organisational
     summary: str = ""
     author: str = ""
     outlet: str = ""            # publication name for news items

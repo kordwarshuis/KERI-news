@@ -10,7 +10,7 @@
 </section>
 <div class="table-wrap">
 <table class="archive">
-  <thead><tr><th>Period</th><th>Summary</th><th class="num">Technical</th><th class="num">Programmatic</th><th class="num">Organisational</th><th></th></tr></thead>
+  <thead><tr><th>Period</th><th>Summary</th><th class="num">Technical</th><th class="num">Organisational</th><th></th></tr></thead>
   <tbody>
   {% for r in runs %}
   <tr>
@@ -19,12 +19,11 @@
     <td>{% if r.headline %}<span class="ai-label">AI</span> {{ r.headline }}<div class="muted small">{{ r.stats }}</div>{% else %}{{ r.stats }}{% endif %}
       {% if r.failed_sources %}<div class="small fail">failed: {{ r.failed_sources|join(', ') }}</div>{% endif %}</td>
     <td class="num">{{ r.categories.technical }}</td>
-    <td class="num">{{ r.categories.programmatic }}</td>
     <td class="num">{{ r.categories.organisational }}</td>
     <td><a href="{{ root }}data/runs/{{ r.run_id }}.json">JSON</a></td>
   </tr>
   {% else %}
-  <tr><td colspan="6" class="muted">No runs yet.</td></tr>
+  <tr><td colspan="5" class="muted">No runs yet.</td></tr>
   {% endfor %}
   </tbody>
 </table>

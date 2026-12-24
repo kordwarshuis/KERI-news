@@ -225,7 +225,7 @@ def collect(ctx: Context) -> list[Item]:
         if not is_active(row):
             continue
         full = row["repo"]
-        row["category"] = rule_value(cfg.get("category_rules"), full, "category") or "programmatic"
+        row["category"] = rule_value(cfg.get("category_rules"), full, "category") or "technical"
         row["sections"] = ["github", *repo["sections"], *(rule_value(cfg.get("repo_sections"), full, "sections") or [])]
         rows.append(row)
         for rel in row["releases"]:
@@ -252,7 +252,7 @@ def collect(ctx: Context) -> list[Item]:
         items.append(finalize(Item(
             id=util.item_id("gh-repo", repo["url"]), title=f"New ecosystem repository: {repo['repo']}", url=repo["url"],
             date=repo["created"], source="GitHub search", source_type="github", kind="repo", sections=["github"],
-            category="programmatic", summary=repo["description"], extra={"topics": repo["topics"], "stars": repo["stars"]}),
+            category="technical", summary=repo["description"], extra={"topics": repo["topics"], "stars": repo["stars"]}),
             m, fixed_category=True))
     ctx.run["github"] = {
         "tracked_repos": len(repos), "active_repos": rows, "ecosystem_new": eco_new, "ecosystem_active": eco_active,
