@@ -1,0 +1,317 @@
+# KERI News — source configuration.
+# Every collector reads its settings from here; add or remove sources without touching code.
+# Regex patterns are case-insensitive unless wrapped in (?-i:...).
+
+site:
+  title: KERI News
+  tagline: What happened around KERI — code, specs, meetings, community and press.
+  base_url: https://kordwarshuis.github.io/KERI-news/
+  repo_url: https://github.com/kordwarshuis/KERI-news
+
+window:
+  initial_days: 30   # look-back for the very first run
+  max_days: 120      # cap when runs are far apart
+  lookback_days: 7   # overlap with the previous run for items indexed late (news, podcasts); repeats are dropped
+
+# Dashboard sections, in display order. Each one answers a question.
+sections:
+  - id: github
+    title: GitHub
+    question: What happened in the relevant KERI GitHub repos?
+  - id: meetings
+    title: Meetings
+    question: What happened in the meetings?
+  - id: community
+    title: KERI Foundation community
+    question: What happened in the KERI Foundation community?
+  - id: toip
+    title: Trust over IP
+    question: What happened at Trust over IP in relation to KERI?
+  - id: sedi
+    title: SEDI
+    question: What happened with SEDI and KERI?
+  - id: standards
+    title: Standards
+    question: What changed in KERI standards drafts?
+  - id: podcasts
+    title: Podcasts
+    question: Are there new podcasts?
+  - id: interviews
+    title: Interviews
+    question: Are there new interviews?
+  - id: videos
+    title: Videos & talks
+    question: Are there new videos or talks?
+  - id: blogs
+    title: Blog posts
+    question: Are there new relevant blog posts?
+  - id: security
+    title: Security & identity news
+    question: Is KERI mentioned in relation to important security and identity news?
+  - id: mainstream
+    title: Mainstream news
+    question: Was KERI in the mainstream news?
+  - id: news
+    title: Other coverage
+    question: Where else was KERI mentioned (trade press, forums)?
+
+categories:
+  technical:
+    label: Technical
+    description: Specifications, protocol design, cryptography, research and standards.
+    keywords: ['\bspec(ification)?s?\b', 'protocol', 'cryptograph', 'algorithm', 'standard', '\bdraft\b', '\bietf\b', '\brfc\b',
+      'architecture', 'pre-?rotation', 'key rotation', 'witness', 'watcher', '\bcesr\b', '\bacdc\b', '\bsaid\b', '\boobi\b',
+      '\bipex\b', 'post-quantum', 'quantum', 'threat model', 'security analysis', 'normative', 'did method', 'did:webs', 'schema', 'research', 'paper']
+  programmatic:
+    label: Programmatic
+    description: Code and software — commits, pull requests, releases and implementations.
+    keywords: ['release', '\bv\d+\.\d+', '\bsdk\b', 'library', 'implementation', '\bcode\b', 'pull request', '\bmerge',
+      '\bcommit', '\bbug', '\bfix', 'refactor', '\bapi\b', 'deploy', 'docker', '\bnpm\b', 'pypi', '\brust\b', 'typescript',
+      'python', 'keripy', 'keria', 'signify', 'open[- ]source', 'github', 'tooling', 'test suite', 'conformance']
+  organisational:
+    label: Organisational
+    description: Foundation, governance, community, events, partnerships, policy and law.
+    keywords: ['foundation', 'member', 'board', 'governance', 'partner', 'launch', 'announce', 'funding', 'grant', 'conference',
+      'kericonf', '\bevent\b', 'webinar', 'joins', 'appoint', 'legislat', '\blaw\b', '\bbill\b', 'policy', 'government', 'state of',
+      'regulat', 'charter', 'steering', 'ecosystem', 'adoption', 'pilot', 'interview', 'podcast', 'election', 'community', 'sedi']
+
+# What counts as "about KERI". A text is relevant when it contains a strong term,
+# or the case-sensitive word KERI together with at least one context term.
+relevance:
+  strong:
+    - 'key event receipt infrastructure'
+    - 'keri foundation'
+    - '\bkeri(py|a|ox|lib|ts|-?suite|-?based|-?enabled)\b'
+    - '\bsignify(-?ts|py)\b'
+    - '(?-i:\bv-?LEI\b)'
+    - 'verifiable (lei|legal entity identifier)'
+    - 'did:webs'
+    - 'did:keri'
+    - 'composable event streaming representation'
+    - 'authentic chained data container'
+    - '\bweboftrust\b'
+    - '\bkericonf'
+    - '(?-i:\bKERI\b) (protocol|identifier|specification|spec|suite|ecosystem|witness|watcher)'
+  keri_word: '(?-i:\bKERI\b)'
+  context: ['identit', 'identifier', 'cryptograph', '\bkeys?\b', 'credential', 'decentrali', 'protocol', 'gleif', '\btoip\b',
+    'trust over ip', '\bssi\b', '\bdids?\b', 'verifiable', 'authentic', '\bacdc\b', 'blockchain', 'ledger', 'signature', '\bsedi\b',
+    'wallet', 'security', 'trust', 'provenance', 'zero trust', 'samuel smith', 'digital', 'quantum', 'interop']
+  exclude: ['keri russell', 'keri hilson', 'keri croft', 'keri marino', 'keri mandell', 'kickback with keri']
+
+# Items are cross-posted to these sections when their text matches.
+auto_sections:
+  sedi: ['state[- ]endorsed digital identit', '(?-i:\bSEDI\b)']
+  toip: ['trust over ip', '(?-i:\bToIP\b)', 'trustoverip']
+  interviews: ['\binterview', 'in conversation with', 'fireside chat', '(?-i:\bQ&A\b)', 'sits down with', '\btalks (to|with)\b', 'speaks with', '(?-i:\bAMA\b)']
+
+github:
+  skip_forks: true
+  max_commit_pages: 1
+  orgs:
+    - org: keri-foundation
+    - org: WebOfTrust
+    - org: trustoverip
+      include: '^(kswg-|kerisuite-|vLEI-|tswg-did-method-webs)'
+      sections: [toip]
+    - org: GLEIF-IT
+      include: 'vlei|keri|signify|sally|qvi|did-?webs|^gar$|viking|eoa-verifier'
+    - org: provenant-dev
+      include: '^(vvp|pcw|cesrview|doc-signing-web-app|au-issuance-tool|public-schema|origin-docs|origin-community)$'
+    - org: healthKERI
+  repos: []
+  # First matching rule wins; otherwise "programmatic".
+  category_rules:
+    - match: '(^|/)(website|kericonf-site|board|KERI-foundation-meetings|\.github.*|LF-DT|KERICONF\d*|MINIKERICONF\d*|market-community|setup|recordings-and-subtitles|CONF\d+-subtitles|governance|abtest-valueprops)$'
+      category: organisational
+    - match: 'spec|specification|glossary|ietf-|/keri$|/vLEI-EGF|/sedi$|vlei-trainings|whitepaper|-docs$|/docs$'
+      category: technical
+  repo_sections:
+    - match: '^keri-foundation/sedi$'
+      sections: [sedi]
+    - match: '^keri-foundation/(KERI-foundation-meetings|website|kericonf-site|KERICONF\d*|MINIKERICONF\d*|market-community|recordings-and-subtitles)$'
+      sections: [community]
+  # Ecosystem repositories outside the tracked orgs (GitHub search).
+  search_topics: [keri, vlei, cesr, acdc, did-webs]
+
+confluence:
+  - name: Trust over IP wiki
+    base_url: https://lf-toip.atlassian.net/wiki
+    max_results: 50
+    queries:
+      - id: kswg
+        label: KERI Suite Working Group
+        cql: 'type = page AND ancestor = 56819755'
+        sections: [meetings, toip]
+        category: technical
+      - id: toip-keri
+        label: Other ToIP pages mentioning KERI
+        cql: 'type = page AND (text ~ "KERI" OR text ~ "vLEI" OR text ~ "ACDC") AND NOT ancestor = 56819755'
+        sections: [toip]
+        verify: keri          # keep only pages whose body really is about KERI
+      - id: sedi
+        label: Pages mentioning SEDI
+        cql: 'type = page AND (text ~ "SEDI" OR text ~ "state endorsed digital identity")'
+        sections: [sedi]
+        verify: '(?-i:\bSEDI\b)|state[- ]endorsed digital identit'
+
+kf_meetings:
+  repo: keri-foundation/KERI-foundation-meetings
+  path: meetings
+  upcoming_days: 35
+  sections: [community, meetings]
+  series_category:
+    kswg: technical
+    didwebs: technical
+    implementers: programmatic
+    kfmca: organisational
+    setup: organisational
+    management: organisational
+    advisory: organisational
+    general-announcement: organisational
+    other: organisational
+
+# RSS/Atom feeds. filter: keri (default) keeps only relevant entries; filter: none keeps everything.
+feeds:
+  - name: KERI Foundation
+    url: https://keri.foundation/feed/
+    sections: [community, blogs]
+    filter: none
+    category: organisational
+  - name: KERICONF
+    url: https://www.kericonf.com/feed/
+    sections: [community]
+    filter: none
+    category: organisational
+  - name: Trust over IP blog
+    url: https://trustoverip.org/feed/
+    sections: [toip, blogs]
+  - name: Medium · keri
+    url: https://medium.com/feed/tag/keri
+    sections: [blogs]
+  - name: Medium · vlei
+    url: https://medium.com/feed/tag/vlei
+    sections: [blogs]
+  - name: Medium · self-sovereign identity
+    url: https://medium.com/feed/tag/self-sovereign-identity
+    sections: [blogs]
+  - name: KERI Foundation YouTube
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UCdof4Ju7amm1chz1gi1T2ZA
+    sections: [videos, community]
+    filter: none
+    kind: video
+  # Podcasts — only episodes that mention KERI are kept.
+  - name: Identity at the Center
+    url: https://anchor.fm/s/c5fefcc/podcast/rss
+    sections: [podcasts]
+    kind: episode
+  - name: Let's Talk About Digital Identity
+    url: https://www.ubisecure.com/feed/podcast/
+    sections: [podcasts]
+    kind: episode
+  - name: The SSI Orbit Podcast
+    url: https://anchor.fm/s/4b9f67d0/podcast/rss
+    sections: [podcasts]
+    kind: episode
+  - name: Definitely Identity
+    url: https://feeds.soundcloud.com/users/soundcloud:users:66572473/sounds.rss
+    sections: [podcasts]
+    kind: episode
+
+# Security & identity press. Every headline is scanned: entries that mention KERI are
+# reported; entries matching a theme where KERI is relevant are listed as context.
+security:
+  feeds:
+    - name: Biometric Update
+      url: https://www.biometricupdate.com/feed
+    - name: The Record
+      url: https://therecord.media/feed
+    - name: SecurityWeek
+      url: https://www.securityweek.com/feed/
+    - name: Krebs on Security
+      url: https://krebsonsecurity.com/feed/
+    - name: BleepingComputer
+      url: https://www.bleepingcomputer.com/feed/
+    - name: Dark Reading
+      url: https://www.darkreading.com/rss.xml
+    - name: The Hacker News
+      url: https://feeds.feedburner.com/TheHackersNews
+  max_context_items: 24
+  themes:
+    Deepfakes & impersonation: ['deepfake', 'impersonat', 'voice clon', 'synthetic identit', 'spoof']
+    Key compromise & signing: ['private key', 'key compromise', 'signing key', 'code[- ]signing', 'certificate authorit', 'stolen (keys|certificates)', 'key management']
+    Supply chain integrity: ['supply[- ]chain', '\bsbom\b', 'package registry', 'malicious package']
+    Digital identity wallets: ['digital identity wallet', '\beudi', '\beidas', 'mobile driver', '\bmdl\b', 'digital id\b', 'digital identity']
+    Credentials & organisational identity: ['verifiable credential', 'legal entity identifier', '\blei\b', 'decentrali[sz]ed identi', 'know your business', '\bkyb\b']
+    AI agents & identity: ['ai agent', 'agentic', 'non-human identit', 'machine identit']
+    Post-quantum: ['post-quantum', 'quantum-safe', 'quantum computing', '\bpqc\b']
+    Identity fraud & breaches: ['identity theft', 'account takeover', 'credential stuffing', 'identity fraud', 'data breach']
+
+news:
+  google:
+    params: {hl: en-US, gl: US, ceid: 'US:en'}
+    queries:
+      - q: '"Key Event Receipt Infrastructure"'
+        trust: true
+      - q: '"KERI" identity'
+      - q: '"KERI" (cryptographic OR identifiers OR GLEIF OR "Trust over IP")'
+      - q: 'vLEI GLEIF'
+        trust: true
+      - q: '"KERI Foundation"'
+        trust: true
+      - q: '"State-Endorsed Digital Identity" OR "state endorsed digital identity"'
+        trust: true
+        sections: [sedi]
+      - q: 'Utah SEDI digital identity'
+        sections: [sedi]
+        require: ['(?-i:\bSEDI\b)', 'state[- ]endorsed']
+      - q: '"KERI" (deepfake OR "AI agents" OR quantum OR breach OR fraud)'
+        sections: [security]
+      - q: '"KERI" interview'
+  bing:
+    queries:
+      - q: '"Key Event Receipt Infrastructure"'
+        trust: true
+      - q: '"KERI" identity'
+      - q: 'vLEI'
+      - q: '"state-endorsed digital identity"'
+        trust: true
+        sections: [sedi]
+  hackernews:
+    queries: ['KERI', 'Key Event Receipt Infrastructure', 'vLEI', 'did:webs', 'CESR']
+  # Outlets that count as mainstream (matched against the outlet name or domain).
+  mainstream_outlets: ['reuters', 'bloomberg', 'financial times', 'ft.com', 'wall street journal', 'wsj', 'new york times', 'nytimes',
+    'washington post', 'bbc', 'the guardian', 'theguardian', 'associated press', 'apnews', 'cnbc', 'cnn', 'forbes', 'fortune',
+    'the economist', 'economist.com', 'axios', 'politico', 'techcrunch', 'wired', 'the verge', 'ars technica', 'business insider',
+    'yahoo', 'msn', 'fox business', 'nbc news', 'abc news', 'cbs news', 'npr', 'usa today', 'los angeles times', 'time.com',
+    'time magazine', 'le monde', 'nos.nl', 'nrc', 'de volkskrant', 'der spiegel', 'handelsblatt', 'salt lake tribune',
+    'deseret news', 'ksl', 'fox 13', 'the register', 'zdnet', 'venturebeat', 'coindesk', 'cointelegraph', 'the block',
+    'boston herald', 'boston globe', 'chicago tribune', 'the hill', 'newsweek', 'the atlantic', 'marketwatch', 'barron''s',
+    'fast company', 'the telegraph', 'the times', 'the independent', 'sky news', 'cbc', 'abc.net.au', 'dw.com', 'euronews',
+    'al jazeera', 'nikkei', 'south china morning post', 'scmp', 'times of india', 'the hindu', 'faz', 'die zeit', 'el país',
+    'afp', 'agence france-presse', 'dpa']
+
+podcasts:
+  itunes_terms: ['KERI identity', 'Key Event Receipt Infrastructure', 'vLEI', 'KERI Samuel Smith', 'did:webs', 'GLEIF vLEI', 'state endorsed digital identity']
+
+ietf:
+  name_prefixes: [draft-ssmith-]
+  abstract_terms: ['Key Event Receipt Infrastructure', 'KERI']
+
+# Optional sources that need a secret; skipped when the variable is not set.
+youtube:
+  api_key_env: YOUTUBE_API_KEY
+  queries: ['KERI identity', 'Key Event Receipt Infrastructure', 'vLEI', 'KERI Foundation', 'did:webs']
+
+discord:
+  token_env: DISCORD_BOT_TOKEN
+  guild_id_env: DISCORD_GUILD_ID
+  channel_ids: []     # empty = all readable text channels
+  sections: [community]
+
+ai:
+  enabled: true
+  endpoint: https://models.github.ai/inference/chat/completions
+  model: openai/gpt-4.1-mini
+  token_env: [MODELS_TOKEN, GITHUB_TOKEN, GH_TOKEN]
+  max_meeting_summaries: 12
+  max_input_chars: 18000

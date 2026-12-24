@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.title }}</title>
+  <subtitle>{{ site.tagline }}</subtitle>
+  <link href="{{ site.base_url }}"/>
+  <link rel="self" href="{{ site.base_url }}feed.xml"/>
+  <id>{{ site.base_url }}</id>
+  <updated>{{ entries[0].summary.generated_at if entries else site.built_at }}</updated>
+  <author><name>{{ site.title }}</name></author>
+  {% for e in entries %}
+  {% set s = e.summary %}
+  <entry>
+    <title>{{ site.title }}: {{ s.window.since|date }} – {{ s.window.until|date }}</title>
+    <link href="{{ site.base_url }}runs/{{ s.run_id }}/"/>
+    <id>{{ site.base_url }}runs/{{ s.run_id }}/</id>
+    <updated>{{ s.generated_at }}</updated>
+    <summary>{{ s.headline or s.stats }}</summary>
+    <content type="html">{% filter forceescape %}<p>{% if s.headline %}<em>AI digest:</em> {{ s.headline }}<br>{% endif %}{{ s.stats }}</p>
+{% for sec in e.view.sections if sec.entries %}<h3>{{ sec.title }}</h3><ul>{% for i in sec.entries[:8] %}<li><a href="{{ i.url }}">{{ i.title }}</a></li>{% endfor %}</ul>
+{% endfor %}{% endfilter %}</content>
+  </entry>
+  {% endfor %}
+</feed>

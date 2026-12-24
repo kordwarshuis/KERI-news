@@ -1,0 +1,51 @@
+{% macro category_badge(cat, cfg) -%}
+{% if cat %}<span class="badge cat-{{ cat }}">{{ (cfg.get(cat) or {}).get('label', cat|title) }}</span>{% endif %}
+{%- endmacro %}
+
+{% macro item_card(item, cfg, section_id) %}
+<li class="item" data-category="{{ item.category }}" data-search="{{ (item.title ~ ' ' ~ item.summary ~ ' ' ~ item.source ~ ' ' ~ item.outlet)|lower }}">
+  <div class="item-meta">
+    {{ category_badge(item.category, cfg) }}
+    <span class="kind">{{ item.kind }}</span>
+    {% if item.extra.get('status') in ('cancelled', 'canceled', 'postponed') %}<span class="badge warn">{{ item.extra.status }}</span>{% endif %}
+    {% if item.date %}<time datetime="{{ item.date }}">{{ item.date|date }}</time>{% endif %}
+    <span class="source">{{ item.outlet or item.source }}</span>
+    {% set others = item.sections|reject('equalto', section_id)|list %}
+    {% if others %}<span class="also">also in {% for s in others %}<a href="#{{ s }}">{{ s }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
+  </div>
+  <h4><a href="{{ item.url }}" rel="noopener">{{ item.title }}</a></h4>
+  {% set ai = item.extra.get('ai') %}
+  {% set snippets = item.extra.get('snippets') or [] %}
+  {% set snippets_inline = snippets and not ai and item.kind != 'meeting' %}
+  {% if ai %}
+    <div class="ai-block">
+      <span class="ai-label">AI summary</span>
+      <p>{{ ai.summary }}</p>
+      {% if ai.decisions %}<h5>Decisions</h5><ul>{% for d in ai.decisions %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
+      {% if ai.action_items %}<h5>Action items</h5><ul>{% for d in ai.action_items %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
+      {% if ai.topics %}<p class="topics">{% for t in ai.topics %}<span class="chip-static">{{ t }}</span>{% endfor %}</p>{% endif %}
+    </div>
+  {% elif snippets_inline %}
+    {% for s in snippets %}<p class="snippet">{{ s }}</p>{% endfor %}
+  {% elif item.summary %}
+    <p class="summary">{{ item.summary }}</p>
+  {% endif %}
+  {% if snippets and not snippets_inline %}
+    <details><summary>Matching passages</summary>{% for s in snippets %}<p class="snippet">{{ s }}</p>{% endfor %}</details>
+  {% endif %}
+  {% if not ai and item.extra.get('action_items') %}
+    <details><summary>Action items ({{ item.extra.action_items|length }})</summary>
+      <ul>{% for a in item.extra.action_items %}<li{% if a.done %} class="done"{% endif %}>{{ a.text if a is mapping else a }}</li>{% endfor %}</ul></details>
+  {% endif %}
+  {% if item.extra.get('attendees') %}
+    <p class="attendees"><strong>Attendees:</strong> {{ item.extra.attendees|join(', ') }}</p>
+  {% endif %}
+  <div class="item-foot">
+    {% if item.extra.get('recording_url') and item.extra.recording_url != item.url %}<a href="{{ item.extra.recording_url }}">Recording</a>{% endif %}
+    {% if item.extra.get('hn_url') %}<a href="{{ item.extra.hn_url }}">HN discussion ({{ item.extra.comments or 0 }})</a>{% endif %}
+    {% if item.extra.get('audio') %}<a href="{{ item.extra.audio }}">Audio{% if item.extra.duration_min %} ({{ item.extra.duration_min }} min){% endif %}</a>{% endif %}
+    {% if item.extra.get('themes') %}<span>themes: {{ item.extra.themes|join(', ') }}</span>{% endif %}
+    {% if item.matched %}<span class="why" title="Why this item was included">matched: {{ item.matched[:3]|join(' · ') }}</span>{% endif %}
+  </div>
+</li>
+{% endmacro %}

@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+{% from "macros.html" import item_card, category_badge %}
+{% block title %}{{ site.title }} — {{ run.window.until|date }}{% endblock %}
+{% block content %}
+{% set s = summary %}
+<section class="run-head">
+  <div>
+    <p class="eyebrow">{% if is_latest %}Latest update{% else %}Archived update{% endif %} · run {{ run.run_id }}</p>
+    <h1>What happened around KERI<br><span>{{ run.window.since|date }} – {{ run.window.until|date }}</span></h1>
+    <p class="stats">{{ s.stats }}</p>
+  </div>
+  <nav class="run-nav" aria-label="Runs">
+    {% if nav.prev %}<a href="{{ root }}runs/{{ nav.prev }}/index.html">← Previous run</a>{% endif %}
+    {% if nav.next %}<a href="{{ root }}runs/{{ nav.next }}/index.html">Next run →</a>{% endif %}
+    {% if not is_latest %}<a href="{{ root }}index.html">Latest</a>{% endif %}
+    <a href="{{ root }}data/runs/{{ run.run_id }}.json">JSON</a>
+  </nav>
+</section>
+
+{% if s.failed_sources %}
+<p class="notice">Some sources failed in this run: {{ s.failed_sources|join(', ') }}. See <a href="#sources">source status</a>.</p>
+{% endif %}
+
+{% if run.digest %}
+<section class="digest">
+  <span class="ai-label">AI-generated digest</span>
+  <p class="headline">{{ run.digest.headline }}</p>
+  {% if run.digest.watch %}
+  <h3>Worth watching</h3>
+  <ul>{% for b in run.digest.watch %}<li>{{ b.text }}{% for l in b.links %} <a class="ref" href="{{ l.url }}" title="{{ l.title }}">[{{ loop.index }}]</a>{% endfor %}</li>{% endfor %}</ul>
+  {% endif %}
+</section>
+{% endif %}
+
+<div class="toolbar" role="toolbar" aria-label="Filter">
+  <div class="chips">
+    <button type="button" class="chip active" data-filter="all">All</button>
+    {% for c in categories %}<button type="button" class="chip chip-{{ c.id }}" data-filter="{{ c.id }}">{{ c.label }}</button>{% endfor %}
+  </div>
+  <input type="search" id="search" placeholder="Search this update…" aria-label="Search items">
+</div>
+
+<section class="glance" aria-labelledby="glance-h">
+  <h2 id="glance-h">At a glance</h2>
+  <div class="glance-grid">
+    {% for sec in sections %}
+    <a class="glance-card {% if not sec.count and sec.id != 'github' %}empty{% endif %}" href="#{{ sec.id }}">
+      <span class="q">{{ sec.question }}</span>
+      <span class="a">{{ sec.glance }}</span>
+      {% if sec.entries %}<span class="first">{{ sec.entries[0].title|truncate(90) }}</span>{% endif %}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="categories" aria-labelledby="cat-h">
+  <h2 id="cat-h">Technical · Programmatic · Organisational</h2>
+  <div class="cat-grid">
+    {% for c in categories %}
+    <article class="cat-col cat-border-{{ c.id }}" data-category="{{ c.id }}">
+      <h3>{{ c.label }} <small>{{ c.count }} items{% if c.repos %} · {{ c.repos|length }} active repos{% endif %}</small></h3>
+      <p class="muted">{{ c.description }}</p>
+      {% if c.bullets %}
+        <span class="ai-label">AI-generated</span>
+        <ul class="bullets">{% for b in c.bullets %}<li>{{ b.text }}{% for l in b.links %} <a class="ref" href="{{ l.url }}" title="{{ l.title }}">[{{ loop.index }}]</a>{% endfor %}</li>{% endfor %}</ul>
+      {% else %}
+        <ul class="bullets">
+        {% for i in c.top %}<li><a href="{{ i.url }}">{{ i.title|truncate(100) }}</a> <span class="muted">{{ i.date|date }}</span></li>{% endfor %}
+        {% if c.repos %}<li>Most active code: {% for r in c.repos[:4] %}<a href="{{ r.url }}">{{ r.repo.split('/')[1] }}</a> ({{ r.commits }} commits){% if not loop.last %}, {% endif %}{% endfor %}</li>{% endif %}
+        {% if not c.top and not c.repos %}<li class="muted">Nothing in this category.</li>{% endif %}
+        </ul>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% for sec in sections %}
+<section class="section" id="{{ sec.id }}">
+  <header class="section-head">
+    <h2>{{ sec.title }} <span class="count">{{ sec.count }}</span></h2>
+    <p class="question">{{ sec.question }} <strong>{{ sec.glance }}</strong></p>
+  </header>
+
+  {% if sec.id == 'github' and run.github %}
+    {% set gh = run.github %}
+    {% if gh.active_repos %}
+    <div class="table-wrap">
+    <table class="repos">
+      <thead><tr><th>Repository</th><th>Type</th><th class="num">Commits</th><th class="num">Merged PRs</th><th class="num">Open PRs</th><th class="num">Issues opened / closed</th><th class="num">Releases</th><th>Contributors</th></tr></thead>
+      <tbody>
+      {% for r in gh.active_repos %}
+      <tr class="item" data-category="{{ r.category }}" data-search="{{ (r.repo ~ ' ' ~ r.description ~ ' ' ~ (r.merged_prs|map(attribute='title')|join(' ')))|lower }}">
+        <td>
+          <a href="{{ r.url }}"><strong>{{ r.repo }}</strong></a>{% if r.new %} <span class="badge new">new</span>{% endif %}
+          {% if r.description %}<div class="muted small">{{ r.description|truncate(120) }}</div>{% endif %}
+          {% if r.merged_prs or r.commit_samples or r.releases or r.opened_issues %}
+          <details><summary>Details</summary>
+            {% if r.releases %}<h5>Releases</h5><ul>{% for x in r.releases %}<li><a href="{{ x.url }}">{{ x.name }}</a> <span class="muted">{{ x.date|date }}</span></li>{% endfor %}</ul>{% endif %}
+            {% if r.merged_prs %}<h5>Merged pull requests</h5><ul>{% for x in r.merged_prs[:15] %}<li><a href="{{ x.url }}">#{{ x.number }} {{ x.title }}</a> <span class="muted">{{ x.author }}</span></li>{% endfor %}{% if r.merged_prs|length > 15 %}<li class="muted">…and {{ r.merged_prs|length - 15 }} more</li>{% endif %}</ul>{% endif %}
+            {% if r.opened_prs %}<h5>New open pull requests</h5><ul>{% for x in r.opened_prs[:10] %}<li><a href="{{ x.url }}">#{{ x.number }} {{ x.title }}</a></li>{% endfor %}</ul>{% endif %}
+            {% if r.opened_issues %}<h5>New issues</h5><ul>{% for x in r.opened_issues[:10] %}<li><a href="{{ x.url }}">#{{ x.number }} {{ x.title }}</a>{% if x.state == 'CLOSED' %} <span class="muted">(closed)</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
+            {% if r.commit_samples %}<h5>Recent commits</h5><ul>{% for x in r.commit_samples %}<li><a href="{{ x.url }}">{{ x.title|truncate(110) }}</a></li>{% endfor %}</ul>{% endif %}
+          </details>
+          {% endif %}
+        </td>
+        <td>{{ category_badge(r.category, categories_cfg) }}</td>
+        <td class="num">{{ r.commits }}{% if r.bot_commits %}<div class="muted small">{{ r.bot_commits }} bot</div>{% endif %}</td>
+        <td class="num">{{ r.merged_prs|length }}</td>
+        <td class="num">{{ r.opened_prs|length }}</td>
+        <td class="num">{{ r.opened_issues|length }} / {{ r.closed_issues }}</td>
+        <td class="num">{{ r.releases|length }}</td>
+        <td class="small">{{ r.authors[:5]|join(', ') }}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% endif %}
+    {% if gh.ecosystem_active %}
+    <details class="eco"><summary>Other KERI-tagged repositories with activity ({{ gh.ecosystem_active|length }})</summary>
+      <ul>{% for r in gh.ecosystem_active %}<li><a href="{{ r.url }}">{{ r.repo }}</a>{% if r.language %} <span class="muted">{{ r.language }}</span>{% endif %}{% if r.description %} — {{ r.description|truncate(120) }}{% endif %}</li>{% endfor %}</ul>
+    </details>
+    {% endif %}
+  {% endif %}
+
+  {% if sec.id == 'community' %}
+    {% if run.upcoming_meetings %}
+    <h3>Coming up</h3>
+    <div class="table-wrap">
+    <table class="upcoming">
+      <thead><tr><th>Date</th><th>Meeting</th><th>Topic / speakers</th><th></th></tr></thead>
+      <tbody>
+      {% for m in run.upcoming_meetings %}
+      <tr><td class="nowrap">{{ m.date|datetime }}</td><td>{{ m.title }}{% if m.status in ('cancelled', 'canceled', 'postponed', 'tentative') %} <span class="badge warn">{{ m.status }}</span>{% endif %}</td>
+        <td>{{ m.topic }}{% if m.speakers %} <span class="muted">— {{ m.speakers }}</span>{% endif %}</td>
+        <td>{% if m.join_url %}<a href="{{ m.join_url }}">Join</a>{% else %}<a href="{{ m.source_url }}">Details</a>{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% endif %}
+    {% if run.discord %}
+    <h3>Discord activity</h3>
+    <p>{{ run.discord.messages }} messages in {{ run.discord.channels|length }} active channels.
+      {% for c in run.discord.channels[:8] %}<span class="chip-static">#{{ c.channel }} · {{ c.messages }}</span>{% endfor %}</p>
+    {% if run.discord.topics %}<span class="ai-label">AI-generated topics</span><ul>{% for t in run.discord.topics %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+    {% endif %}
+  {% endif %}
+
+  {% if sec.entries %}
+  <ul class="items">
+    {% for item in sec.entries %}{{ item_card(item, categories_cfg, sec.id) }}{% endfor %}
+  </ul>
+  {% elif sec.id != 'github' or not (run.github and run.github.active_repos) %}
+  <p class="muted none">Nothing new found in this period.</p>
+  {% endif %}
+
+  {% if sec.id == 'security' and run.security_context and run.security_context["items"] %}
+  {% set sc = run.security_context %}
+  <details class="context">
+    <summary>Context: identity &amp; security stories this period without a KERI mention ({{ sc["items"]|length }} shown)</summary>
+    <p class="muted">Themes: {% for k, v in sc.theme_counts.items() %}<span class="chip-static">{{ k }} · {{ v }}</span>{% endfor %}</p>
+    <ul>{% for c in sc["items"] %}<li><a href="{{ c.url }}">{{ c.title }}</a> <span class="muted">{{ c.outlet }} · {{ c.date|date }} · {{ c.themes|join(', ') }}</span></li>{% endfor %}</ul>
+  </details>
+  {% endif %}
+</section>
+{% endfor %}
+
+<section class="section" id="sources">
+  <header class="section-head"><h2>Sources</h2>
+    <p class="question">Generated {{ run.generated_at|datetime }} · trigger: {{ run.trigger }}{% if run.ai %} · AI: {% if run.ai.calls %}{{ run.ai.model }} ({{ run.ai.calls }} calls){% else %}not used{% endif %}{% if run.ai.error %} — <span class="muted">{{ run.ai.error|truncate(160) }}</span>{% endif %}{% endif %}</p>
+  </header>
+  <div class="table-wrap">
+  <table class="sources">
+    <thead><tr><th>Source</th><th>Status</th><th class="num">Items</th><th class="num">Seconds</th><th>Note</th></tr></thead>
+    <tbody>
+    {% for src in run.sources %}
+      <tr><td>{{ src.name }}</td>
+        <td>{% if src.ok %}<span class="ok">ok</span>{% elif src.ok is none %}<span class="skip">skipped</span>{% else %}<span class="fail">failed</span>{% endif %}</td>
+        <td class="num">{{ src.count }}</td><td class="num">{{ src.seconds }}</td><td class="small">{{ src.error or '' }}{% if src.since %}{% if src.error %} · {% endif %}covers from {{ src.since|date }} (missed in an earlier run){% endif %}</td></tr>
+    {% endfor %}
+    {% for f in (run.source_details or {}).get('feeds', []) + (run.security_context or {}).get('feeds', []) if not f.ok %}
+      <tr class="sub"><td>↳ {{ f.name }}</td><td><span class="fail">failed</span></td><td class="num">0</td><td></td><td class="small">{{ f.error }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}
