@@ -86,12 +86,12 @@
     {% set gh = run.github %}
     {% if gh.active_repos %}
     <div class="table-wrap">
-    <table class="repos">
-      <thead><tr><th>Repository</th><th>Type</th><th class="num">Commits</th><th class="num">Merged PRs</th><th class="num">Open PRs</th><th class="num">Issues opened / closed</th><th class="num">Releases</th><th>Contributors</th></tr></thead>
+    <table class="repos sortable">
+      <thead><tr><th>Repository</th><th>Type</th><th class="num" data-sort-type="number">Commits</th><th class="num" data-sort-type="number">Merged PRs</th><th class="num" data-sort-type="number">Open PRs</th><th class="num" data-sort-type="number">Issues opened / closed</th><th class="num" data-sort-type="number">Releases</th><th data-sort-type="number" title="Sorts by number of contributors">Contributors</th></tr></thead>
       <tbody>
       {% for r in gh.active_repos %}
       <tr class="item" data-category="{{ r.category }}" data-search="{{ (r.repo ~ ' ' ~ r.description ~ ' ' ~ (r.merged_prs|map(attribute='title')|join(' ')))|lower }}">
-        <td>
+        <td data-sort="{{ r.repo|lower }}">
           <a href="{{ r.url }}"><strong>{{ r.repo }}</strong></a>{% if r.new %} <span class="badge new">new</span>{% endif %}
           {% if r.description %}<div class="muted small">{{ r.description|truncate(120) }}</div>{% endif %}
           {% if r.merged_prs or r.commit_samples or r.releases or r.opened_issues %}
@@ -105,12 +105,12 @@
           {% endif %}
         </td>
         <td>{{ category_badge(r.category, categories_cfg) }}</td>
-        <td class="num">{{ r.commits }}{% if r.bot_commits %}<div class="muted small">{{ r.bot_commits }} bot</div>{% endif %}</td>
+        <td class="num" data-sort="{{ r.commits }}">{{ r.commits }}{% if r.bot_commits %}<div class="muted small">{{ r.bot_commits }} bot</div>{% endif %}</td>
         <td class="num">{{ r.merged_prs|length }}</td>
         <td class="num">{{ r.opened_prs|length }}</td>
-        <td class="num">{{ r.opened_issues|length }} / {{ r.closed_issues }}</td>
+        <td class="num" data-sort="{{ r.opened_issues|length }} {{ r.closed_issues }}">{{ r.opened_issues|length }} / {{ r.closed_issues }}</td>
         <td class="num">{{ r.releases|length }}</td>
-        <td class="small">{{ r.authors[:5]|join(', ') }}</td>
+        <td class="small" data-sort="{{ r.authors|length }}">{{ r.authors[:5]|join(', ') }}</td>
       </tr>
       {% endfor %}
       </tbody>

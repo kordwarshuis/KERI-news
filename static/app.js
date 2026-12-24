@@ -66,3 +66,40 @@ document.addEventListener("click", (event) => {
     setTimeout(() => link.classList.remove("copied"), 1500);
   }, () => {});
 });
+
+// Sortable tables: click a column header to sort, click again to reverse. Cells may give a `data-sort` value;
+// numeric columns (`data-sort-type="number"`) start descending and compare space-separated numbers in turn.
+document.querySelectorAll("table.sortable").forEach((table) => {
+  const body = table.tBodies[0];
+  const headers = Array.from(table.tHead.rows[0].cells);
+  const key = (row, col, numeric) => {
+    const cell = row.cells[col];
+    const raw = (cell.dataset.sort ?? cell.textContent).trim().toLowerCase();
+    return numeric ? raw.split(/\s+/).map(Number) : raw;
+  };
+  const compare = (a, b) => {
+    if (!Array.isArray(a)) return a.localeCompare(b);
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) - (b[i] || 0);
+    }
+    return 0;
+  };
+  headers.forEach((th, col) => {
+    const numeric = th.dataset.sortType === "number";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "sort";
+    button.append(...th.childNodes);
+    th.append(button);
+    button.addEventListener("click", () => {
+      const current = th.getAttribute("aria-sort");
+      const dir = current ? (current === "ascending" ? "descending" : "ascending") : (numeric ? "descending" : "ascending");
+      headers.forEach((h) => h.removeAttribute("aria-sort"));
+      th.setAttribute("aria-sort", dir);
+      const sign = dir === "ascending" ? 1 : -1;
+      const rows = Array.from(body.rows).map((row, index) => ({ row, index, k: key(row, col, numeric) }));
+      rows.sort((a, b) => sign * compare(a.k, b.k) || a.index - b.index);
+      body.append(...rows.map((r) => r.row));
+    });
+  });
+});
