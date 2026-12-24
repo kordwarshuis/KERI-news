@@ -56,8 +56,8 @@ class MergeTest(unittest.TestCase):
                                     item("b", "https://a.example/2", ["blogs"])])), 2)
 
 
-class CatchUpTest(unittest.TestCase):
-    """Two consecutive saved runs against a temporary archive, with fake sources."""
+class ArchiveFixture(unittest.TestCase):
+    """Saved runs against a temporary archive, with fake sources."""
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -74,6 +74,8 @@ class CatchUpTest(unittest.TestCase):
         with mock.patch.object(collect_mod, "SOURCES", sources):
             return collect(self.config, use_ai=False, log=lambda *a: None)
 
+
+class CatchUpTest(ArchiveFixture):
     def test_failed_source_and_failed_feed_resume_from_their_last_success(self):
         def broken(ctx):
             raise RuntimeError("HTTP 503")
@@ -115,6 +117,48 @@ class CatchUpTest(unittest.TestCase):
         second = self.run_with([("google_news", "News", search([(1, old), (2, late)]))])
         self.assertEqual([i["id"] for i in first["items"]], ["news-1"])
         self.assertEqual([i["id"] for i in second["items"]], ["news-2"])
+
+
+class RemoveRunTest(ArchiveFixture):
+    def setUp(self):
+        super().setUp()
+        self.clock = self.start + timedelta(days=1)
+        mock.patch.object(util, "now_utc", lambda: self.clock).start()
+        self.found = []
+        self.sources = [("google_news", "News", lambda ctx: list(self.found))]
+
+    def next_run(self, *found):
+        self.clock += timedelta(hours=1)
+        self.found[:] = [item(f"news-{n}", f"https://news.example/{n}", ["news"]) for n in found]
+        return self.run_with(self.sources)
+
+    def test_removing_the_latest_run_undoes_it(self):
+        first = self.next_run()
+        after_first = self.state_file.read_text()
+        second = self.next_run(1)
+        message = archive.remove_run(second["run_id"])
+        self.assertIn(f"collects again from {first['window']['until']}", message)
+        self.assertFalse(archive.run_path(second["run_id"]).exists())
+        self.assertEqual(self.state_file.read_text(), after_first)
+        third = self.next_run(1)
+        self.assertEqual(third["window"]["since"], first["window"]["until"])
+        self.assertEqual([i["id"] for i in third["items"]], ["news-1"])
+
+    def test_removing_an_older_run_leaves_a_gap(self):
+        first, second = self.next_run(1), self.next_run()
+        self.assertIn("not collected again", archive.remove_run(first["run_id"]))
+        state = archive.load_state()
+        self.assertEqual((state["last_run_id"], list(state["seen"]), list(state["undo"])),
+                         (second["run_id"], ["news-1"], [second["run_id"]]))
+
+    def test_unknown_ids_are_refused_and_all_starts_fresh(self):
+        run = self.next_run(1)
+        for bad in ("2020-01-01T0000Z", "../state", ""):
+            with self.assertRaisesRegex(ValueError, run["run_id"]):
+                archive.remove_run(bad)
+        self.assertIn("Removed all 1 runs", archive.remove_run("all"))
+        self.assertEqual(archive.list_runs(archive.RUNS_DIR), [])
+        self.assertEqual(archive.load_state(), {**archive.new_state(), "undo": {}})
 
 
 class ArchiveTest(unittest.TestCase):

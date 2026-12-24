@@ -1,0 +1,100 @@
+name: Remove a run
+
+# Deletes one archived run and republishes the site. Removing the most recent run also undoes it,
+# so the next update collects its period again. Everything stays in the git history.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run id as shown on the Archive page, e.g. 2026-12-24T0838Z (or: all, to empty the archive and start fresh)"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+# Same group as "Update KERI News", so a removal never overlaps with a collect run.
+concurrency:
+  group: keri-news
+  cancel-in-progress: false
+
+jobs:
+  remove:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Remove run
+        env:
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          if message=$(python -m kerinews remove "$RUN_ID" 2>&1); then
+            echo "$message" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::error::$message"
+            exit 1
+          fi
+
+      - name: Commit archive
+        env:
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          read -r id <<< "$RUN_ID"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A archive
+          if git diff --staged --quiet; then
+            echo "Archive unchanged"
+            exit 0
+          fi
+          if [ "$id" = "all" ]; then
+            git commit -m "Remove all KERI News runs"
+          else
+            git commit -m "Remove KERI News run $id"
+          fi
+          for attempt in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep $((attempt * 10))
+          done
+          exit 1
+
+      - name: Build site
+        run: python -m kerinews build --out dist
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: remove
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

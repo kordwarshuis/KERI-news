@@ -179,6 +179,7 @@ def collect(config: Config, *, since: datetime | None = None, days: float | None
 
     if save:
         path = archive.save_run(run)
+        state.setdefault("undo", {})[run_id] = archive.undo_point(state)
         stamp = util.iso(until)
         for item in items:
             seen[item.id] = stamp

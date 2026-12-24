@@ -1,4 +1,4 @@
-"""Command line: `python -m kerinews collect|build|run`."""
+"""Command line: `python -m kerinews collect|build|run|remove`."""
 
 from __future__ import annotations
 
@@ -35,8 +35,19 @@ def main(argv: list[str] | None = None) -> int:
     run = sub.add_parser("run", help="collect, then build")
     collect_args(run)
     run.add_argument("--out", default=str(ROOT / "dist"))
+    remove = sub.add_parser("remove", help="delete an archived run; removing the latest run also undoes it, "
+                                           "so the next update collects its period again")
+    remove.add_argument("run_id", help="e.g. 2026-12-24T0838Z, or 'all' to empty the archive and start fresh")
 
     args = parser.parse_args(argv)
+    if args.command == "remove":
+        from . import archive
+
+        try:
+            print(archive.remove_run(args.run_id.strip()))
+        except ValueError as e:
+            parser.exit(1, f"kerinews: {e}\n")
+        return 0
     config = load_config(args.config)
     if args.command in ("collect", "run"):
         from .collect import SOURCES, collect

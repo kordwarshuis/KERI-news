@@ -76,6 +76,16 @@ python3 -m http.server --directory dist       # view at http://localhost:8000
 - **Pushes to `main`** (code, templates, config) rebuild and redeploy the site without collecting.
 - **Pages:** *Settings → Pages → Source: GitHub Actions*.
 
+### Removing a run
+
+[.github/workflows/remove-run.yml](.github/workflows/remove-run.yml): *Actions → Remove a run → Run workflow*, and enter the run id shown on the Archive page or at the top of a run page (e.g. `2026-12-24T0838Z`). It deletes that run, commits the change and redeploys the site.
+
+- **The most recent run** is also undone: the next update starts where the run before it ended, so the same period is collected again. You can repeat this to step back up to 12 runs.
+- **An older run** is only deleted. Its period is not collected again, and its items are not shown again.
+- **`all`** deletes every run and resets `archive/state.json`. The next update starts fresh and looks back 30 days.
+
+Removed runs stay in the git history. Locally: `.venv/bin/python -m kerinews remove <run-id>`.
+
 ### Optional secrets
 
 Add them under *Settings → Secrets and variables → Actions → Secrets*.
