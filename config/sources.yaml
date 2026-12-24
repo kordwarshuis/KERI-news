@@ -308,10 +308,13 @@ discord:
   channel_ids: []     # empty = all readable text channels
   sections: [community]
 
+# Any OpenAI-compatible chat-completions API. The key comes from the AI_API_KEY secret; the repository variables
+# AI_ENDPOINT, AI_MODEL and AI_AUTH_HEADER override the values below (see README).
 ai:
   enabled: true
-  endpoint: https://models.github.ai/inference/chat/completions
-  model: openai/gpt-4.1-mini
-  token_env: [MODELS_TOKEN, GITHUB_TOKEN, GH_TOKEN]
+  endpoint: https://api.openai.com/v1/chat/completions
+  model: gpt-4.1-mini
+  auth_header: authorization   # "authorization" (Bearer key) or "api-key" (Azure OpenAI / Microsoft Foundry keys)
+  key_env: AI_API_KEY
   max_meeting_summaries: 12
   max_input_chars: 18000

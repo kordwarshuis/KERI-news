@@ -1,5 +1,9 @@
+import json
+import os
 import unittest
+from unittest import mock
 
+from kerinews import util
 from kerinews.ai import AI, digest_listing, parse_json
 from kerinews.collectors.confluence import action_items, attendees
 
@@ -71,6 +75,34 @@ class AITest(unittest.TestCase):
         self.assertIsNone(StubAI({"headline": {"text": "x"}}).digest("listing"))
         meeting = StubAI({"summary": "Met", "decisions": "None", "topics": {"a": 1}}).meeting("m", "notes")
         self.assertEqual((meeting["decisions"], meeting["topics"]), (["None"], []))
+
+    def test_github_tokens_are_never_used_as_ai_key(self):
+        with mock.patch.dict(os.environ, {"GITHUB_TOKEN": "ghs_x", "GH_TOKEN": "gho_y"}, clear=True):
+            ai = AI({})
+        self.assertFalse(ai.enabled)
+        self.assertIn("AI_API_KEY", ai.error)
+
+    def test_rejected_parameters_fall_back_once_and_api_key_header_is_used(self):
+        env = {"AI_API_KEY": "k", "AI_AUTH_HEADER": "api-key", "AI_MODEL": "o4-mini"}
+        ok = json.dumps({"choices": [{"message": {"content": '{"a": 1}'}}]}).encode()
+        sent = []
+
+        def fake_fetch(url, data=None, headers=None, **kw):
+            sent.append((json.loads(data), headers))
+            if len(sent) == 1:
+                raise util.HttpError(400, url, '{"error": {"message": "Unsupported parameter: \'max_tokens\'"}}')
+            return ok, {}
+
+        with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(util, "fetch", fake_fetch):
+            ai = AI({})
+            self.assertEqual(ai.chat_json("s", "u", max_tokens=100), {"a": 1})
+            self.assertEqual(ai.chat_json("s", "u", max_tokens=100), {"a": 1})
+        self.assertEqual(len(sent), 3)
+        self.assertIn("max_tokens", sent[0][0])
+        self.assertNotIn("temperature", sent[1][0])
+        self.assertEqual(sent[2][0]["max_completion_tokens"], 400)
+        self.assertEqual((sent[1][1].get("api-key"), sent[1][1].get("Authorization")), ("k", None))
+        self.assertEqual(sent[1][0]["model"], "o4-mini")
 
     def test_disabled_ai_makes_no_calls(self):
         ai = AI({}, enabled=False)

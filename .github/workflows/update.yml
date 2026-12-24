@@ -17,7 +17,7 @@ on:
         required: false
         default: ""
       ai:
-        description: "Use GitHub Models for summaries and the digest"
+        description: "Use AI for summaries and the digest (needs the AI_API_KEY secret)"
         type: boolean
         default: true
   push:
@@ -39,7 +39,6 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
-      models: read
     steps:
       # Check out the branch tip, not the commit that triggered the run: a run queued behind a collect run
       # must see that run's archive commit, or it would deploy a site without it and collect from stale state.
@@ -65,7 +64,10 @@ jobs:
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.collect)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MODELS_TOKEN: ${{ secrets.MODELS_TOKEN }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_ENDPOINT: ${{ vars.AI_ENDPOINT }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          AI_AUTH_HEADER: ${{ vars.AI_AUTH_HEADER }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DISCORD_GUILD_ID: ${{ secrets.DISCORD_GUILD_ID }}

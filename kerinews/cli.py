@@ -26,7 +26,7 @@ def main(argv: list[str] | None = None) -> int:
         g.add_argument("--since", type=_date, help="start of window (default: previous run)")
         g.add_argument("--days", type=float, help="window length in days ending now")
         p.add_argument("--only", help="comma-separated source ids, e.g. github,confluence")
-        p.add_argument("--no-ai", action="store_true", help="skip GitHub Models summaries")
+        p.add_argument("--no-ai", action="store_true", help="skip AI summaries")
         p.add_argument("--dry-run", action="store_true", help="do not write the archive or state")
 
     collect_args(sub.add_parser("collect", help="collect news and archive this run"))

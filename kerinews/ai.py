@@ -1,4 +1,5 @@
-"""AI summaries through GitHub Models (OpenAI-compatible chat completions). Optional: failures never break a run."""
+"""AI summaries through any OpenAI-compatible chat-completions API (OpenAI, Microsoft Foundry / Azure OpenAI,
+OpenRouter, ...). Optional: without a key, or when a call fails, the run continues without AI."""
 
 from __future__ import annotations
 
@@ -8,6 +9,8 @@ import re
 from typing import Any
 
 from . import util
+
+DEFAULT_ENDPOINT = "https://api.openai.com/v1/chat/completions"
 
 MEETING_PROMPT = """You summarise working-group meeting notes about KERI (Key Event Receipt Infrastructure) and related
 specifications (ACDC, CESR, did:webs, vLEI, SEDI) for a news dashboard. Use only information present in the notes.
@@ -38,45 +41,72 @@ one category:
 Return JSON: {"categories": {"<number>": "technical" | "programmatic" | "organisational"}}."""
 
 
+UNSUPPORTED = re.compile(r"unsupported|not supported|max_tokens|temperature|response_format", re.I)
+
+
 class AI:
+    """Client for an OpenAI-compatible chat-completions API. The key only ever comes from its own variable
+    (AI_API_KEY), so GitHub tokens are never sent to a third-party endpoint."""
+
     def __init__(self, cfg: dict[str, Any], enabled: bool = True):
         self.cfg = cfg or {}
-        self.endpoint = self.cfg.get("endpoint", "https://models.github.ai/inference/chat/completions")
-        self.model = self.cfg.get("model", "openai/gpt-4.1-mini")
+        self.endpoint = os.environ.get("AI_ENDPOINT") or self.cfg.get("endpoint", DEFAULT_ENDPOINT)
+        self.model = os.environ.get("AI_MODEL") or self.cfg.get("model", "gpt-4.1-mini")
+        self.auth_header = (os.environ.get("AI_AUTH_HEADER") or self.cfg.get("auth_header", "authorization")).lower()
         self.max_chars = int(self.cfg.get("max_input_chars", 18000))
-        envs = self.cfg.get("token_env", ["GITHUB_TOKEN"])
-        envs = [envs] if isinstance(envs, str) else envs
-        self.token = next((os.environ[e] for e in envs if os.environ.get(e)), None)
-        self.enabled = bool(enabled and self.cfg.get("enabled", True) and self.token)
-        self.error: str | None = None if self.token or not enabled else "no token available"
+        key_env = self.cfg.get("key_env", "AI_API_KEY")
+        self.token = os.environ.get(key_env) or None
         self.calls = 0
+        self.compat = False
+        self.error: str | None = None
+        self.enabled = False
+        if not (enabled and self.cfg.get("enabled", True)):
+            return
+        if not self.token:
+            self.error = f"AI off: set the {key_env} secret to enable"
+        elif not self.endpoint.startswith("https://"):
+            self.error = "AI off: the AI endpoint must use https://"
+        else:
+            self.enabled = True
+
+    def _payload(self, system: str, user: str, max_tokens: int) -> dict[str, Any]:
+        messages = [{"role": "system", "content": system}, {"role": "user", "content": user[: self.max_chars]}]
+        if self.compat:
+            # Reasoning models reject temperature/max_tokens/response_format and spend part of the budget on reasoning.
+            return {"model": self.model, "max_completion_tokens": max_tokens * 4, "messages": messages}
+        return {"model": self.model, "temperature": 0.2, "max_tokens": max_tokens,
+                "response_format": {"type": "json_object"}, "messages": messages}
+
+    def _headers(self) -> dict[str, str]:
+        auth = {"api-key": self.token} if self.auth_header == "api-key" else {"Authorization": f"Bearer {self.token}"}
+        return {**auth, "Content-Type": "application/json", "Accept": "application/json"}
 
     def chat_json(self, system: str, user: str, max_tokens: int = 900) -> dict | None:
         if not self.enabled:
             return None
-        payload = {"model": self.model, "temperature": 0.2, "max_tokens": max_tokens,
-                   "response_format": {"type": "json_object"},
-                   "messages": [{"role": "system", "content": system}, {"role": "user", "content": user[: self.max_chars]}]}
-        try:
-            body, _ = util.fetch(self.endpoint, data=json.dumps(payload).encode(), method="POST", timeout=90, retries=2,
-                                 backoff=10, headers={"Authorization": f"Bearer {self.token}",
-                                                      "Content-Type": "application/json", "Accept": "application/json"})
+        while True:
+            try:
+                body, _ = util.fetch(self.endpoint, data=json.dumps(self._payload(system, user, max_tokens)).encode(),
+                                     method="POST", timeout=90, retries=2, backoff=10, headers=self._headers())
+            except util.HttpError as exc:
+                if exc.status == 400 and not self.compat and UNSUPPORTED.search(exc.body):
+                    self.compat = True
+                    continue
+                self.error = f"{exc} {exc.body[:200]}".strip()
+                if exc.status in (401, 403, 404, 429):
+                    self.enabled = False
+                return None
+            except Exception as exc:  # noqa: BLE001
+                self.error = str(exc)[:300]
+                return None
             self.calls += 1
             try:
                 content = json.loads(body)["choices"][0]["message"]["content"]
             except (ValueError, KeyError, IndexError, TypeError):
-                self.error = f"Unexpected response from model endpoint: {body[:120]!r}"
+                self.error = f"Unexpected response from AI endpoint: {body[:120]!r}"
                 self.enabled = False
                 return None
-            return parse_json(content)
-        except util.HttpError as exc:
-            self.error = f"{exc} {exc.body[:200]}".strip()
-            if exc.status in (401, 403, 404, 429):
-                self.enabled = False
-            return None
-        except Exception as exc:  # noqa: BLE001
-            self.error = str(exc)[:300]
-            return None
+            return parse_json(content) if isinstance(content, str) else None
 
     def meeting(self, title: str, text: str) -> dict | None:
         out = self.chat_json(MEETING_PROMPT, f"Meeting: {title}\n\nNotes:\n{text}", max_tokens=700)
