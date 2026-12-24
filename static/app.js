@@ -103,3 +103,19 @@ document.querySelectorAll("table.sortable").forEach((table) => {
     });
   });
 });
+
+// Back-to-top button: shown after scrolling down one screen. It scrolls with JavaScript instead of linking to "#top",
+// so the URL hash, which holds the filter state, is left alone.
+(function () {
+  const button = document.querySelector(".to-top");
+  if (!button) return;
+  const update = () => button.classList.toggle("visible", window.scrollY > window.innerHeight);
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+  button.addEventListener("click", () => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    const brand = document.querySelector(".brand");
+    if (brand) brand.focus({ preventScroll: true });
+  });
+})();
