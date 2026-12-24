@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import item_card, category_badge %}
+{% from "macros.html" import anchor, item_card, category_badge %}
 {% block title %}{{ site.title }} — {{ run.window.until|date }}{% endblock %}
 {% block content %}
 {% set s = summary %}
@@ -26,7 +26,7 @@
   <span class="ai-label">AI-generated digest</span>
   <p class="headline">{{ run.digest.headline }}</p>
   {% if run.digest.watch %}
-  <h3>Worth watching</h3>
+  <h3 id="worth-watching">Worth watching {{ anchor("worth-watching", "Worth watching") }}</h3>
   <ul>{% for b in run.digest.watch %}<li>{{ b.text }}{% for l in b.links %} <a class="ref" href="{{ l.url }}" title="{{ l.title }}">[{{ loop.index }}]</a>{% endfor %}</li>{% endfor %}</ul>
   {% endif %}
 </section>
@@ -40,8 +40,8 @@
   <input type="search" id="search" placeholder="Search this update…" aria-label="Search items">
 </div>
 
-<section class="glance" aria-labelledby="glance-h">
-  <h2 id="glance-h">At a glance</h2>
+<section class="glance" aria-labelledby="at-a-glance">
+  <h2 id="at-a-glance">At a glance {{ anchor("at-a-glance", "At a glance") }}</h2>
   <div class="glance-grid">
     {% for sec in sections %}
     <a class="glance-card {% if not sec.count and sec.id != 'github' %}empty{% endif %}" href="#{{ sec.id }}">
@@ -53,12 +53,12 @@
   </div>
 </section>
 
-<section class="categories" aria-labelledby="cat-h">
-  <h2 id="cat-h">Technical · Organisational</h2>
+<section class="categories" aria-labelledby="categories">
+  <h2 id="categories">Technical · Organisational {{ anchor("categories", "Technical · Organisational") }}</h2>
   <div class="cat-grid">
     {% for c in categories %}
     <article class="cat-col cat-border-{{ c.id }}" data-category="{{ c.id }}">
-      <h3>{{ c.label }} <small>{{ c.count }} items{% if c.repos %} · {{ c.repos|length }} active repos{% endif %}</small></h3>
+      <h3 id="category-{{ c.id }}">{{ c.label }} <small>{{ c.count }} items{% if c.repos %} · {{ c.repos|length }} active repos{% endif %}</small> {{ anchor("category-" ~ c.id, c.label) }}</h3>
       <p class="muted">{{ c.description }}</p>
       {% if c.bullets %}
         <span class="ai-label">AI-generated</span>
@@ -78,7 +78,7 @@
 {% for sec in sections %}
 <section class="section" id="{{ sec.id }}">
   <header class="section-head">
-    <h2>{{ sec.title }} <span class="count">{{ sec.count }}</span></h2>
+    <h2>{{ sec.title }} <span class="count">{{ sec.count }}</span> {{ anchor(sec.id, sec.title) }}</h2>
     <p class="question">{{ sec.question }} <strong>{{ sec.glance }}</strong></p>
   </header>
 
@@ -126,7 +126,7 @@
 
   {% if sec.id == 'community' %}
     {% if run.upcoming_meetings %}
-    <h3>Coming up</h3>
+    <h3 id="coming-up">Coming up {{ anchor("coming-up", "Coming up") }}</h3>
     <div class="table-wrap">
     <table class="upcoming">
       <thead><tr><th>Date</th><th>Meeting</th><th>Topic / speakers</th><th></th></tr></thead>
@@ -141,7 +141,7 @@
     </div>
     {% endif %}
     {% if run.discord %}
-    <h3>Discord activity</h3>
+    <h3 id="discord-activity">Discord activity {{ anchor("discord-activity", "Discord activity") }}</h3>
     <p>{{ run.discord.messages }} messages in {{ run.discord.channels|length }} active channels.
       {% for c in run.discord.channels[:8] %}<span class="chip-static">#{{ c.channel }} · {{ c.messages }}</span>{% endfor %}</p>
     {% if run.discord.topics %}<span class="ai-label">AI-generated topics</span><ul>{% for t in run.discord.topics %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
@@ -168,7 +168,7 @@
 {% endfor %}
 
 <section class="section" id="sources">
-  <header class="section-head"><h2>Sources</h2>
+  <header class="section-head"><h2>Sources {{ anchor("sources", "Sources") }}</h2>
     <p class="question">Generated {{ run.generated_at|datetime }} · trigger: {{ run.trigger }}{% if run.ai %} · AI: {% if run.ai.calls %}{{ run.ai.model }} ({{ run.ai.calls|plural("call") }}){% else %}not used{% endif %}{% if run.ai.error %} — <span class="muted">{{ run.ai.error|truncate(160) }}</span>{% endif %}{% endif %}</p>
   </header>
   <div class="table-wrap">

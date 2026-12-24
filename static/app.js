@@ -56,3 +56,13 @@
     apply();
   }
 })();
+
+// Heading anchors: follow the link as usual and also copy its full URL.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a.anchor");
+  if (!link || !navigator.clipboard) return;
+  navigator.clipboard.writeText(link.href).then(() => {
+    link.classList.add("copied");
+    setTimeout(() => link.classList.remove("copied"), 1500);
+  }, () => {});
+});
