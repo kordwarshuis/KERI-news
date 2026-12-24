@@ -1,5 +1,7 @@
 import unittest
+from types import SimpleNamespace
 
+from kerinews.collectors.news import make_item
 from kerinews.config import load_config
 from kerinews.model import Item
 from kerinews.relevance import finalize, is_mainstream, keri_matches
@@ -47,6 +49,18 @@ class MainstreamTest(unittest.TestCase):
         self.assertFalse(is_mainstream("Forrester", "https://www.forrester.com", self.m))
         self.assertFalse(is_mainstream("Biometric Update", "https://www.biometricupdate.com", self.m))
         self.assertFalse(is_mainstream("Cnnect Weekly", "https://cnnect.example", self.m))
+
+    def test_trusted_result_without_keri_stays_in_its_own_section(self):
+        ctx = SimpleNamespace(matchers=self.m)
+        sedi = {"q": "state-endorsed digital identity", "trust": True, "sections": ["sedi"]}
+
+        def sections(title, query):
+            return make_item(ctx, title=title, url="https://www.bostonherald.com/x", date=None, outlet="Boston Herald",
+                             summary="", query=query, engine="Google News").sections
+
+        self.assertEqual(sections("States team up to expand digital ID capabilities", sedi), ["sedi"])
+        self.assertEqual(sections("Utah picks KERI for state-endorsed digital identity", sedi), ["sedi", "mainstream"])
+        self.assertIn("mainstream", sections("Exchange adopts vLEI", {"q": "vLEI GLEIF", "trust": True}))
 
 
 if __name__ == "__main__":

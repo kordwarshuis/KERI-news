@@ -30,12 +30,13 @@ def make_item(ctx: Context, *, title: str, url: str, date: str | None, outlet: s
     matched = keri_matches(text, m)
     if query.get("require") and not first_match(compile_all(query["require"]), text):
         return None
+    sections = list(query.get("sections", []))
+    if matched or not sections:
+        sections.append("mainstream" if is_mainstream(outlet, outlet_url, m) else "news")
     if not matched:
         if not query.get("trust"):
             return None
         matched = [f'search: {query["q"]}']
-    sections = list(query.get("sections", []))
-    sections.append("mainstream" if is_mainstream(outlet, outlet_url, m) else "news")
     return finalize(Item(
         id=news_id(title), title=title, url=url, date=date, source=engine, source_type="news", kind="article",
         sections=sections, summary=summary, outlet=outlet, matched=matched), m)

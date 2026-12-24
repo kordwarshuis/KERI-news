@@ -242,6 +242,8 @@ security:
     Identity fraud & breaches: ['identity theft', 'account takeover', 'credential stuffing', 'identity fraud', 'data breach']
 
 news:
+  # Results must mention KERI, unless the query has `trust: true`. A trusted result that does not mention KERI
+  # is shown only in the query's own `sections` (e.g. SEDI news), never under "news" or "mainstream".
   google:
     params: {hl: en-US, gl: US, ceid: 'US:en'}
     queries:
