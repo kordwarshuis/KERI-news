@@ -1,0 +1,395 @@
+{
+ "schema": 1,
+ "version": "1.0.0",
+ "run_id": "2026-12-28T1659Z",
+ "generated_at": "2026-12-28T16:59:04Z",
+ "trigger": "schedule",
+ "window": {
+  "since": "2026-12-28T14:40:38Z",
+  "until": "2026-12-28T16:59:04Z"
+ },
+ "items": [],
+ "sources": [
+  {
+   "id": "github",
+   "name": "GitHub repositories",
+   "count": 0,
+   "seconds": 49.5,
+   "ok": true
+  },
+  {
+   "id": "confluence",
+   "name": "Confluence (Trust over IP wiki)",
+   "count": 1,
+   "seconds": 0.9,
+   "ok": true
+  },
+  {
+   "id": "kf_meetings",
+   "name": "KERI Foundation meeting schedule",
+   "count": 2,
+   "seconds": 1.5,
+   "ok": true
+  },
+  {
+   "id": "feeds",
+   "name": "Blogs, podcasts & video feeds",
+   "count": 0,
+   "seconds": 15.7,
+   "ok": true
+  },
+  {
+   "id": "security",
+   "name": "Security & identity press",
+   "count": 0,
+   "seconds": 1.5,
+   "ok": true
+  },
+  {
+   "id": "google_news",
+   "name": "Google News",
+   "count": 0,
+   "seconds": 27.0,
+   "ok": true
+  },
+  {
+   "id": "bing_news",
+   "name": "Bing News",
+   "count": 0,
+   "seconds": 20.8,
+   "ok": true
+  },
+  {
+   "id": "hackernews",
+   "name": "Hacker News",
+   "count": 0,
+   "seconds": 1.6,
+   "ok": true
+  },
+  {
+   "id": "podcasts",
+   "name": "Apple Podcasts search",
+   "count": 0,
+   "seconds": 4.4,
+   "ok": true
+  },
+  {
+   "id": "ietf",
+   "name": "IETF Datatracker",
+   "count": 0,
+   "seconds": 0.2,
+   "ok": true
+  },
+  {
+   "id": "youtube",
+   "name": "YouTube search (optional)",
+   "count": 0,
+   "seconds": 0.0,
+   "ok": null,
+   "error": "set YOUTUBE_API_KEY to enable"
+  },
+  {
+   "id": "discord",
+   "name": "Discord activity (optional)",
+   "count": 0,
+   "seconds": 0.0,
+   "ok": null,
+   "error": "set DISCORD_BOT_TOKEN and DISCORD_GUILD_ID to enable"
+  }
+ ],
+ "security_context": {
+  "scanned": 9,
+  "mentions": 0,
+  "theme_counts": {
+   "Deepfakes & impersonation": 1,
+   "Digital identity wallets": 1
+  },
+  "items": [
+   {
+    "title": "Suprema brings iBeta Level 2-compliant face biometrics to new access control devices",
+    "url": "https://www.biometricupdate.com/202612/suprema-brings-ibeta-level-2-compliant-face-biometrics-to-new-access-control-devices",
+    "date": "2026-12-28T16:33:24Z",
+    "outlet": "Biometric Update",
+    "themes": [
+     "Deepfakes & impersonation"
+    ],
+    "summary": "Suprema is bringing its independently tested Q-Face Engine facial authentication technology to three biometric access control devices scheduled to launch in January 2027. The technology was among five biometric…"
+   },
+   {
+    "title": "Malaysia links foreign travelers’ biometrics to unique immigration IDs",
+    "url": "https://www.biometricupdate.com/202612/malaysia-links-foreign-travelers-biometrics-to-unique-immigration-ids",
+    "date": "2026-12-28T16:02:20Z",
+    "outlet": "Biometric Update",
+    "themes": [
+     "Digital identity wallets"
+    ],
+    "summary": "Starting January 1, 2027, foreign visitors using Malaysia’s MyNIISe app will receive a biometric-based Foreign Digital Identification (FDID), the Home Ministry said . The FDID is a unique number linked to an…"
+   }
+  ],
+  "feeds": [
+   {
+    "name": "Biometric Update",
+    "ok": true,
+    "count": 2
+   },
+   {
+    "name": "The Record",
+    "ok": true,
+    "count": 1
+   },
+   {
+    "name": "SecurityWeek",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "Krebs on Security",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "BleepingComputer",
+    "ok": true,
+    "count": 2
+   },
+   {
+    "name": "Dark Reading",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "The Hacker News",
+    "ok": true,
+    "count": 4
+   }
+  ]
+ },
+ "upcoming_meetings": [
+  {
+   "title": "Implementers call",
+   "series": "implementers",
+   "date": "2026-12-29T16:00:00Z",
+   "status": "upcoming",
+   "topic": "",
+   "speakers": "",
+   "organisation": "",
+   "join_url": "https://us06web.zoom.us/j/84721071832",
+   "recording_url": "",
+   "notes": "",
+   "source_url": "https://github.com/keri-foundation/KERI-foundation-meetings/blob/main/meetings/2026/2026-12-29-0900-1000-implementers.md"
+  },
+  {
+   "title": "KERI Suite (KSWG) Monthly NAEU",
+   "series": "kswg",
+   "date": "2027-01-05T16:00:00Z",
+   "status": "upcoming",
+   "topic": "",
+   "speakers": "",
+   "organisation": "",
+   "join_url": "https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d",
+   "recording_url": "",
+   "notes": "Every four weeks",
+   "source_url": "https://github.com/keri-foundation/KERI-foundation-meetings/blob/main/meetings/2027/2027-01-05-0900-1000-kswg.md"
+  },
+  {
+   "title": "Implementers call",
+   "series": "implementers",
+   "date": "2027-01-12T16:00:00Z",
+   "status": "upcoming",
+   "topic": "",
+   "speakers": "",
+   "organisation": "",
+   "join_url": "https://us06web.zoom.us/j/84721071832",
+   "recording_url": "",
+   "notes": "",
+   "source_url": "https://github.com/keri-foundation/KERI-foundation-meetings/blob/main/meetings/2027/2027-01-12-0900-1000-implementers.md"
+  },
+  {
+   "title": "KERI Foundation Market & Community Advisory Meeting",
+   "series": "kfmca",
+   "date": "2027-01-12T17:00:00Z",
+   "status": "upcoming",
+   "topic": "URNs based on KERI – Carly Huitema",
+   "speakers": "",
+   "organisation": "",
+   "join_url": "https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1",
+   "recording_url": "",
+   "notes": "",
+   "source_url": "https://github.com/keri-foundation/KERI-foundation-meetings/blob/main/meetings/2027/2027-01-12-1000-1100-kfmca.md"
+  },
+  {
+   "title": "did:webs and dossier meeting",
+   "series": "didwebs",
+   "date": "2027-01-19T16:00:00Z",
+   "status": "upcoming",
+   "topic": "",
+   "speakers": "",
+   "organisation": "",
+   "join_url": "https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967",
+   "recording_url": "",
+   "notes": "",
+   "source_url": "https://github.com/keri-foundation/KERI-foundation-meetings/blob/main/meetings/2027/2027-01-19-0900-1000-didwebs.md"
+  },
+  {
+   "title": "Implementers call",
+   "series": "implementers",
+   "date": "2027-01-26T16:00:00Z",
+   "status": "upcoming",
+   "topic": "",
+   "speakers": "",
+   "organisation": "",
+   "join_url": "https://us06web.zoom.us/j/84721071832",
+   "recording_url": "",
+   "notes": "",
+   "source_url": "https://github.com/keri-foundation/KERI-foundation-meetings/blob/main/meetings/2027/2027-01-26-0900-1000-implementers.md"
+  },
+  {
+   "title": "KERI Foundation Setup & Conferences Internal Meeting",
+   "series": "setup",
+   "date": "2027-01-26T17:00:00Z",
+   "status": "upcoming",
+   "topic": "",
+   "speakers": "",
+   "organisation": "",
+   "join_url": "https://keri.foundation/membership/",
+   "recording_url": "",
+   "notes": "",
+   "source_url": "https://github.com/keri-foundation/KERI-foundation-meetings/blob/main/meetings/2027/2027-01-26-1000-1030-setup.md"
+  },
+  {
+   "title": "Internal management meeting",
+   "series": "management",
+   "date": "2027-01-26T17:30:00Z",
+   "status": "upcoming",
+   "topic": "",
+   "speakers": "",
+   "organisation": "",
+   "join_url": "",
+   "recording_url": "",
+   "notes": "",
+   "source_url": "https://github.com/keri-foundation/KERI-foundation-meetings/blob/main/meetings/2027/2027-01-26-1030-1100-management.md"
+  }
+ ],
+ "source_details": {
+  "feeds": [
+   {
+    "name": "KERI Foundation",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "KERICONF",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "Trust over IP blog",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "Medium · keri",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "Medium · vlei",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "Medium · self-sovereign identity",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "KERI Foundation YouTube",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "healthKERI",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "Finema blog",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "Human Colossus Foundation blog",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "Makpar",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "GuildOne",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "Identity at the Center",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "Let's Talk About Digital Identity",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "The SSI Orbit Podcast",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "Definitely Identity",
+    "ok": true,
+    "count": 0
+   }
+  ]
+ },
+ "github": {
+  "tracked_repos": 173,
+  "active_repos": [],
+  "ecosystem_new": [],
+  "ecosystem_active": [
+   {
+    "repo": "lambdasistemi/cardano-keri",
+    "url": "https://github.com/lambdasistemi/cardano-keri",
+    "description": "KERI AID on Cardano: self-certifying identifiers with pre-rotation for on-chain credential anchoring",
+    "stars": 2,
+    "language": "HTML",
+    "created": "2026-07-07T18:18:39Z",
+    "pushed": "2026-12-28T16:52:23Z",
+    "topics": [
+     "aiken",
+     "cardano",
+     "haskell",
+     "identity",
+     "keri",
+     "self-certifying-identifiers",
+     "vlei"
+    ]
+   }
+  ],
+  "totals": {
+   "commits": 0,
+   "merged_prs": 0,
+   "opened_issues": 0,
+   "releases": 0
+  }
+ },
+ "digest": null,
+ "ai": {
+  "model": "gpt-4.1-mini",
+  "calls": 0,
+  "enabled": false,
+  "error": "AI off: set the AI_API_KEY secret to enable"
+ }
+}
