@@ -1,0 +1,831 @@
+{
+ "schema": 1,
+ "version": "1.0.0",
+ "run_id": "2026-12-28T1235Z",
+ "generated_at": "2026-12-28T12:35:29Z",
+ "trigger": "workflow_dispatch",
+ "window": {
+  "since": "2026-12-24T09:07:28Z",
+  "until": "2026-12-28T12:35:29Z"
+ },
+ "items": [
+  {
+   "id": "2e111efcc67e087c",
+   "title": "Thank you, Daniel Hardman!",
+   "url": "https://keri.foundation/uncategorized/thank-you-daniel-hardman/",
+   "date": "2026-12-02T11:00:30Z",
+   "source": "KERI Foundation",
+   "source_type": "feed",
+   "kind": "post",
+   "sections": [
+    "community",
+    "blogs"
+   ],
+   "category": "organisational",
+   "summary": "Thank you, Daniel Hardman! The KERI Foundation would like to express its sincere appreciation to Daniel Hardman for contributing the following three repositories to the Foundation: KERI Privacy Analysis Suite — An implementation-independent framework for quantifying privacy risks and assessing the extent to which adversaries can correlate information about…",
+   "author": "admin",
+   "outlet": "KERI Foundation",
+   "matched": [
+    "KERI Foundation",
+    "KERI ecosystem"
+   ],
+   "extra": {
+    "category_by": "keywords"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "id": "github",
+   "name": "GitHub repositories",
+   "count": 0,
+   "seconds": 51.2,
+   "ok": true
+  },
+  {
+   "id": "confluence",
+   "name": "Confluence (Trust over IP wiki)",
+   "count": 1,
+   "seconds": 0.9,
+   "ok": true
+  },
+  {
+   "id": "kf_meetings",
+   "name": "KERI Foundation meeting schedule",
+   "count": 2,
+   "seconds": 1.5,
+   "ok": true
+  },
+  {
+   "id": "feeds",
+   "name": "Blogs, podcasts & video feeds",
+   "count": 1,
+   "seconds": 12.7,
+   "ok": true
+  },
+  {
+   "id": "security",
+   "name": "Security & identity press",
+   "count": 0,
+   "seconds": 2.1,
+   "ok": true
+  },
+  {
+   "id": "google_news",
+   "name": "Google News",
+   "count": 0,
+   "seconds": 25.6,
+   "ok": true
+  },
+  {
+   "id": "bing_news",
+   "name": "Bing News",
+   "count": 0,
+   "seconds": 19.6,
+   "ok": true
+  },
+  {
+   "id": "hackernews",
+   "name": "Hacker News",
+   "count": 0,
+   "seconds": 4.5,
+   "ok": true
+  },
+  {
+   "id": "podcasts",
+   "name": "Apple Podcasts search",
+   "count": 0,
+   "seconds": 5.2,
+   "ok": true
+  },
+  {
+   "id": "ietf",
+   "name": "IETF Datatracker",
+   "count": 0,
+   "seconds": 0.3,
+   "ok": true
+  },
+  {
+   "id": "youtube",
+   "name": "YouTube search (optional)",
+   "count": 0,
+   "seconds": 0.0,
+   "ok": null,
+   "error": "set YOUTUBE_API_KEY to enable"
+  },
+  {
+   "id": "discord",
+   "name": "Discord activity (optional)",
+   "count": 0,
+   "seconds": 0.0,
+   "ok": null,
+   "error": "set DISCORD_BOT_TOKEN and DISCORD_GUILD_ID to enable"
+  }
+ ],
+ "upcoming_meetings": [
+  {
+   "title": "Implementers call",
+   "series": "implementers",
+   "date": "2026-12-29T16:00:00Z",
+   "status": "upcoming",
+   "topic": "",
+   "speakers": "",
+   "organisation": "",
+   "join_url": "https://us06web.zoom.us/j/84721071832",
+   "recording_url": "",
+   "notes": "",
+   "source_url": "https://github.com/keri-foundation/KERI-foundation-meetings/blob/main/meetings/2026/2026-12-29-0900-1000-implementers.md"
+  },
+  {
+   "title": "KERI Suite (KSWG) Monthly NAEU",
+   "series": "kswg",
+   "date": "2027-01-05T16:00:00Z",
+   "status": "upcoming",
+   "topic": "",
+   "speakers": "",
+   "organisation": "",
+   "join_url": "https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d",
+   "recording_url": "",
+   "notes": "Every four weeks",
+   "source_url": "https://github.com/keri-foundation/KERI-foundation-meetings/blob/main/meetings/2027/2027-01-05-0900-1000-kswg.md"
+  },
+  {
+   "title": "Implementers call",
+   "series": "implementers",
+   "date": "2027-01-12T16:00:00Z",
+   "status": "upcoming",
+   "topic": "",
+   "speakers": "",
+   "organisation": "",
+   "join_url": "https://us06web.zoom.us/j/84721071832",
+   "recording_url": "",
+   "notes": "",
+   "source_url": "https://github.com/keri-foundation/KERI-foundation-meetings/blob/main/meetings/2027/2027-01-12-0900-1000-implementers.md"
+  },
+  {
+   "title": "KERI Foundation Market & Community Advisory Meeting",
+   "series": "kfmca",
+   "date": "2027-01-12T17:00:00Z",
+   "status": "upcoming",
+   "topic": "URNs based on KERI – Carly Huitema",
+   "speakers": "",
+   "organisation": "",
+   "join_url": "https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1",
+   "recording_url": "",
+   "notes": "",
+   "source_url": "https://github.com/keri-foundation/KERI-foundation-meetings/blob/main/meetings/2027/2027-01-12-1000-1100-kfmca.md"
+  },
+  {
+   "title": "did:webs and dossier meeting",
+   "series": "didwebs",
+   "date": "2027-01-19T16:00:00Z",
+   "status": "upcoming",
+   "topic": "",
+   "speakers": "",
+   "organisation": "",
+   "join_url": "https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967",
+   "recording_url": "",
+   "notes": "",
+   "source_url": "https://github.com/keri-foundation/KERI-foundation-meetings/blob/main/meetings/2027/2027-01-19-0900-1000-didwebs.md"
+  },
+  {
+   "title": "Implementers call",
+   "series": "implementers",
+   "date": "2027-01-26T16:00:00Z",
+   "status": "upcoming",
+   "topic": "",
+   "speakers": "",
+   "organisation": "",
+   "join_url": "https://us06web.zoom.us/j/84721071832",
+   "recording_url": "",
+   "notes": "",
+   "source_url": "https://github.com/keri-foundation/KERI-foundation-meetings/blob/main/meetings/2027/2027-01-26-0900-1000-implementers.md"
+  },
+  {
+   "title": "KERI Foundation Setup & Conferences Internal Meeting",
+   "series": "setup",
+   "date": "2027-01-26T17:00:00Z",
+   "status": "upcoming",
+   "topic": "",
+   "speakers": "",
+   "organisation": "",
+   "join_url": "https://keri.foundation/membership/",
+   "recording_url": "",
+   "notes": "",
+   "source_url": "https://github.com/keri-foundation/KERI-foundation-meetings/blob/main/meetings/2027/2027-01-26-1000-1030-setup.md"
+  },
+  {
+   "title": "Internal management meeting",
+   "series": "management",
+   "date": "2027-01-26T17:30:00Z",
+   "status": "upcoming",
+   "topic": "",
+   "speakers": "",
+   "organisation": "",
+   "join_url": "",
+   "recording_url": "",
+   "notes": "",
+   "source_url": "https://github.com/keri-foundation/KERI-foundation-meetings/blob/main/meetings/2027/2027-01-26-1030-1100-management.md"
+  }
+ ],
+ "security_context": {
+  "scanned": 53,
+  "mentions": 0,
+  "theme_counts": {
+   "Identity fraud & breaches": 6,
+   "Digital identity wallets": 2,
+   "Key compromise & signing": 2
+  },
+  "items": [
+   {
+    "title": "Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026",
+    "url": "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/",
+    "date": "2026-12-28T05:41:08Z",
+    "outlet": "SecurityWeek",
+    "themes": [
+     "Identity fraud & breaches"
+    ],
+    "summary": "Hackers gained access to an internal Rogers system that stores data on some internet and TV customers in three Canadian provinces. The post Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026 appeared…"
+   },
+   {
+    "title": "Sri Lanka eyes Q1 digital ID launch with Infosys ahead of full SLUDI rollout",
+    "url": "https://www.biometricupdate.com/202612/sri-lanka-eyes-q1-digital-id-launch-with-infosys-ahead-of-full-sludi-rollout",
+    "date": "2026-12-27T17:04:29Z",
+    "outlet": "Biometric Update",
+    "themes": [
+     "Digital identity wallets"
+    ],
+    "summary": "Sri Lanka plans to launch an initial version of its digital ID system in the first quarter of 2027 with Infosys, ahead of the full implementation of the Sri Lanka Unique Digital Identity ( SLUDI ) project, Deputy…"
+   },
+   {
+    "title": "Vodafone data breach exposes banking details of some UK customers",
+    "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+    "date": "2026-12-27T16:40:59Z",
+    "outlet": "BleepingComputer",
+    "themes": [
+     "Identity fraud & breaches"
+    ],
+    "summary": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information. [...]"
+   },
+   {
+    "title": "Rogers warns of data breach impacting internet and TV customers",
+    "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+    "date": "2026-12-27T15:37:46Z",
+    "outlet": "BleepingComputer",
+    "themes": [
+     "Identity fraud & breaches"
+    ],
+    "summary": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information. [...]"
+   },
+   {
+    "title": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
+    "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
+    "date": "2026-12-25T09:15:38Z",
+    "outlet": "The Hacker News",
+    "themes": [
+     "Key compromise & signing"
+    ],
+    "summary": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this…"
+   },
+   {
+    "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+    "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+    "date": "2026-12-25T06:09:38Z",
+    "outlet": "The Hacker News",
+    "themes": [
+     "Key compromise & signing"
+    ],
+    "summary": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four…"
+   },
+   {
+    "title": "Singapore healthcare data breach impacts 1.1 million people",
+    "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+    "date": "2026-12-24T20:35:45Z",
+    "outlet": "BleepingComputer",
+    "themes": [
+     "Identity fraud & breaches"
+    ],
+    "summary": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack. [...]"
+   },
+   {
+    "title": "US House bill seeks NIST standards for privacy-preserving age verification",
+    "url": "https://www.biometricupdate.com/202612/us-house-bill-seeks-nist-standards-for-privacy-preserving-age-verification",
+    "date": "2026-12-24T16:08:38Z",
+    "outlet": "Biometric Update",
+    "themes": [
+     "Digital identity wallets"
+    ],
+    "summary": "The National Institute of Standards and Technology (NIST) would be required to support research and testing for the development of voluntary technical standards for privacy-preserving online age verification under…"
+   },
+   {
+    "title": "EVS targets account takeovers with new face matching solution",
+    "url": "https://www.biometricupdate.com/202612/evs-targets-account-takeovers-with-new-face-matching-solution",
+    "date": "2026-12-24T15:47:38Z",
+    "outlet": "Biometric Update",
+    "themes": [
+     "Identity fraud & breaches"
+    ],
+    "summary": "Electronic Verification Systems (EVS) has launched AssureFaceMatch to enable businesses to authenticate customers using facial images obtained during previous identity verification checks.. The solution is designed to…"
+   },
+   {
+    "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
+    "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
+    "date": "2026-12-24T14:00:43Z",
+    "outlet": "BleepingComputer",
+    "themes": [
+     "Identity fraud & breaches"
+    ],
+    "summary": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users. [...]"
+   }
+  ],
+  "feeds": [
+   {
+    "name": "Biometric Update",
+    "ok": true,
+    "count": 6
+   },
+   {
+    "name": "The Record",
+    "ok": true,
+    "count": 2
+   },
+   {
+    "name": "SecurityWeek",
+    "ok": true,
+    "count": 10
+   },
+   {
+    "name": "Krebs on Security",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "BleepingComputer",
+    "ok": true,
+    "count": 12
+   },
+   {
+    "name": "Dark Reading",
+    "ok": true,
+    "count": 2
+   },
+   {
+    "name": "The Hacker News",
+    "ok": true,
+    "count": 21
+   }
+  ]
+ },
+ "source_details": {
+  "feeds": [
+   {
+    "name": "KERI Foundation",
+    "ok": true,
+    "count": 1
+   },
+   {
+    "name": "KERICONF",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "Trust over IP blog",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "Medium · keri",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "Medium · vlei",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "Medium · self-sovereign identity",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "KERI Foundation YouTube",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "healthKERI",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "Finema blog",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "Human Colossus Foundation blog",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "Makpar",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "GuildOne",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "Identity at the Center",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "Let's Talk About Digital Identity",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "The SSI Orbit Podcast",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "name": "Definitely Identity",
+    "ok": true,
+    "count": 0
+   }
+  ]
+ },
+ "github": {
+  "tracked_repos": 173,
+  "active_repos": [
+   {
+    "repo": "WebOfTrust/WOT-terms",
+    "url": "https://github.com/WebOfTrust/WOT-terms",
+    "description": "Concepts and terminology of the KERI Suite",
+    "commits": 1,
+    "authors": [
+     "actions-user"
+    ],
+    "bot_commits": 0,
+    "commit_samples": [
+     {
+      "title": "Update /logs/brokenLinks.md",
+      "url": "https://github.com/WebOfTrust/WOT-terms/commit/f728be1ee89873c8166a7e052adb2d9e57a63173",
+      "date": "2026-12-28T10:59:31Z"
+     }
+    ],
+    "merged_prs": [],
+    "opened_prs": [],
+    "opened_issues": [
+     {
+      "number": 335,
+      "title": "Broken Links Report",
+      "url": "https://github.com/WebOfTrust/WOT-terms/issues/335",
+      "author": "github-actions",
+      "date": "2026-12-28T10:59:30Z",
+      "state": "OPEN"
+     }
+    ],
+    "closed_issues": 0,
+    "releases": [],
+    "discussions": [],
+    "new": false,
+    "created": "2022-07-12T15:56:48Z",
+    "category": "technical",
+    "sections": [
+     "github"
+    ]
+   },
+   {
+    "repo": "keri-foundation/heti",
+    "url": "https://github.com/keri-foundation/heti",
+    "description": "Participate in a KERI/ACDC verifiable ecosystem — issue, prove and verify. Wraps keripy in higher-level interfaces and adds some perf/scale optimizations.",
+    "commits": 0,
+    "authors": [],
+    "bot_commits": 0,
+    "commit_samples": [],
+    "merged_prs": [],
+    "opened_prs": [
+     {
+      "number": 32,
+      "title": "Bump zensical from 0.1.6 to 0.1.7",
+      "url": "https://github.com/keri-foundation/heti/pull/32",
+      "author": "dependabot",
+      "date": "2026-12-25T22:25:00Z"
+     },
+     {
+      "number": 31,
+      "title": "Bump hypothesis from 6.165.3 to 6.177.3",
+      "url": "https://github.com/keri-foundation/heti/pull/31",
+      "author": "dependabot",
+      "date": "2026-12-25T22:24:52Z"
+     },
+     {
+      "number": 30,
+      "title": "Bump actions/upload-pages-artifact from 5.0.0 to 5.0.1",
+      "url": "https://github.com/keri-foundation/heti/pull/30",
+      "author": "dependabot",
+      "date": "2026-12-25T22:24:10Z"
+     }
+    ],
+    "opened_issues": [],
+    "closed_issues": 0,
+    "releases": [],
+    "discussions": [],
+    "new": false,
+    "created": "2026-11-30T16:40:48Z",
+    "category": "technical",
+    "sections": [
+     "github"
+    ]
+   },
+   {
+    "repo": "keri-foundation/keri-priv-analysis-suite",
+    "url": "https://github.com/keri-foundation/keri-priv-analysis-suite",
+    "description": "Measures what a KERI/ACDC deployment lets each adversary correlate about a citizen, in identifying bits, on any implementation.",
+    "commits": 0,
+    "authors": [],
+    "bot_commits": 0,
+    "commit_samples": [],
+    "merged_prs": [],
+    "opened_prs": [
+     {
+      "number": 39,
+      "title": "Bump ruff from 0.17.6 to 0.17.8 in /adapters/keria",
+      "url": "https://github.com/keri-foundation/keri-priv-analysis-suite/pull/39",
+      "author": "dependabot",
+      "date": "2026-12-24T16:24:30Z"
+     },
+     {
+      "number": 38,
+      "title": "Bump ruff from 0.17.7 to 0.17.8",
+      "url": "https://github.com/keri-foundation/keri-priv-analysis-suite/pull/38",
+      "author": "dependabot",
+      "date": "2026-12-24T16:24:26Z"
+     },
+     {
+      "number": 37,
+      "title": "Bump zensical from 0.1.6 to 0.1.7",
+      "url": "https://github.com/keri-foundation/keri-priv-analysis-suite/pull/37",
+      "author": "dependabot",
+      "date": "2026-12-24T16:24:16Z"
+     },
+     {
+      "number": 36,
+      "title": "Bump pymdown-extensions from 14.0 to 14.0.1",
+      "url": "https://github.com/keri-foundation/keri-priv-analysis-suite/pull/36",
+      "author": "dependabot",
+      "date": "2026-12-24T16:24:12Z"
+     },
+     {
+      "number": 35,
+      "title": "Bump actions/upload-pages-artifact from 5.0.0 to 5.0.1",
+      "url": "https://github.com/keri-foundation/keri-priv-analysis-suite/pull/35",
+      "author": "dependabot",
+      "date": "2026-12-24T16:24:10Z"
+     }
+    ],
+    "opened_issues": [],
+    "closed_issues": 0,
+    "releases": [],
+    "discussions": [],
+    "new": false,
+    "created": "2026-11-12T19:38:52Z",
+    "category": "technical",
+    "sections": [
+     "github"
+    ]
+   },
+   {
+    "repo": "keri-foundation/keri-conformance-suite",
+    "url": "https://github.com/keri-foundation/keri-conformance-suite",
+    "description": "Conformance suite for CESR, KERI, ACDC and IPEX implementations: fixed cases with implementation-neutral expected verdicts, a runner, and adapters.",
+    "commits": 0,
+    "authors": [],
+    "bot_commits": 0,
+    "commit_samples": [],
+    "merged_prs": [],
+    "opened_prs": [
+     {
+      "number": 128,
+      "title": "build(deps-dev): bump the routine group with 2 updates",
+      "url": "https://github.com/keri-foundation/keri-conformance-suite/pull/128",
+      "author": "dependabot",
+      "date": "2026-12-24T09:43:54Z"
+     },
+     {
+      "number": 127,
+      "title": "build(deps): bump actions/upload-pages-artifact from 5.0.0 to 5.0.1 in the routine group",
+      "url": "https://github.com/keri-foundation/keri-conformance-suite/pull/127",
+      "author": "dependabot",
+      "date": "2026-12-24T09:43:49Z"
+     }
+    ],
+    "opened_issues": [],
+    "closed_issues": 0,
+    "releases": [],
+    "discussions": [],
+    "new": false,
+    "created": "2026-10-01T17:19:28Z",
+    "category": "technical",
+    "sections": [
+     "github"
+    ]
+   },
+   {
+    "repo": "WebOfTrust/keria",
+    "url": "https://github.com/WebOfTrust/keria",
+    "description": "KERI Agent in the cloud",
+    "commits": 0,
+    "authors": [],
+    "bot_commits": 0,
+    "commit_samples": [],
+    "merged_prs": [],
+    "opened_prs": [
+     {
+      "number": 479,
+      "title": "docs: document the error responses the handlers return",
+      "url": "https://github.com/WebOfTrust/keria/pull/479",
+      "author": "Sotatek-Patrick-Vu",
+      "date": "2026-12-28T04:54:58Z"
+     }
+    ],
+    "opened_issues": [],
+    "closed_issues": 0,
+    "releases": [],
+    "discussions": [],
+    "new": false,
+    "created": "2022-12-20T22:34:58Z",
+    "category": "technical",
+    "sections": [
+     "github"
+    ]
+   },
+   {
+    "repo": "trustoverip/vLEI-EGF-5.0-Annual-Update-Public-Review",
+    "url": "https://github.com/trustoverip/vLEI-EGF-5.0-Annual-Update-Public-Review",
+    "description": "",
+    "commits": 0,
+    "authors": [],
+    "bot_commits": 0,
+    "commit_samples": [],
+    "merged_prs": [],
+    "opened_prs": [],
+    "opened_issues": [
+     {
+      "number": 13,
+      "title": "Legal Entities have no mandatory duty or time limit to revoke ECR credentials they issued directly",
+      "url": "https://github.com/trustoverip/vLEI-EGF-5.0-Annual-Update-Public-Review/issues/13",
+      "author": "sankarshanmukhopadhyay",
+      "date": "2026-12-28T00:59:59Z",
+      "state": "OPEN"
+     },
+     {
+      "number": 12,
+      "title": "Delegated ECR chains are permitted but cannot be expressed in the schema and have no delegation limits",
+      "url": "https://github.com/trustoverip/vLEI-EGF-5.0-Annual-Update-Public-Review/issues/12",
+      "author": "sankarshanmukhopadhyay",
+      "date": "2026-12-28T00:59:47Z",
+      "state": "OPEN"
+     },
+     {
+      "number": 11,
+      "title": "No verification procedure: the frameworks say Verifiers have no restrictions and verification is only recommended",
+      "url": "https://github.com/trustoverip/vLEI-EGF-5.0-Annual-Update-Public-Review/issues/11",
+      "author": "sankarshanmukhopadhyay",
+      "date": "2026-12-28T00:59:23Z",
+      "state": "OPEN"
+     },
+     {
+      "number": 10,
+      "title": "Issuance lets QAR Support create and sign the credential, while also saying QAR Support do not sign",
+      "url": "https://github.com/trustoverip/vLEI-EGF-5.0-Annual-Update-Public-Review/issues/10",
+      "author": "sankarshanmukhopadhyay",
+      "date": "2026-12-28T00:59:04Z",
+      "state": "OPEN"
+     },
+     {
+      "number": 9,
+      "title": "Verifying the DAR's signing authority, the root of the Legal Entity's delegation, is not stated as a requirement",
+      "url": "https://github.com/trustoverip/vLEI-EGF-5.0-Annual-Update-Public-Review/issues/9",
+      "author": "sankarshanmukhopadhyay",
+      "date": "2026-12-28T00:58:21Z",
+      "state": "OPEN"
+     },
+     {
+      "number": 8,
+      "title": "Two-QAR minimum for the QVI Delegated AID contradicts the 3-signer, threshold-2 rule in Technical Requirements",
+      "url": "https://github.com/trustoverip/vLEI-EGF-5.0-Annual-Update-Public-Review/issues/8",
+      "author": "sankarshanmukhopadhyay",
+      "date": "2026-12-28T00:57:16Z",
+      "state": "OPEN"
+     },
+     {
+      "number": 7,
+      "title": "OOR AUTH credential must indicate the OOR Person's consent, but its schema has no field for it and forbids extra ones",
+      "url": "https://github.com/trustoverip/vLEI-EGF-5.0-Annual-Update-Public-Review/issues/7",
+      "author": "sankarshanmukhopadhyay",
+      "date": "2026-12-28T00:57:00Z",
+      "state": "OPEN"
+     },
+     {
+      "number": 6,
+      "title": "OOR code is mandatory in OOR AUTH and OOR credentials but both schemas reject it",
+      "url": "https://github.com/trustoverip/vLEI-EGF-5.0-Annual-Update-Public-Review/issues/6",
+      "author": "sankarshanmukhopadhyay",
+      "date": "2026-12-28T00:56:51Z",
+      "state": "OPEN"
+     },
+     {
+      "number": 5,
+      "title": "Structured Review of the https://github.com/trustoverip/vLEI-EGF-5.0-Annual-Update-Public-Review document collection (including all referenced/related documents)",
+      "url": "https://github.com/trustoverip/vLEI-EGF-5.0-Annual-Update-Public-Review/issues/5",
+      "author": "mwherman2000",
+      "date": "2026-12-27T21:14:00Z",
+      "state": "OPEN"
+     }
+    ],
+    "closed_issues": 0,
+    "releases": [],
+    "discussions": [],
+    "new": false,
+    "created": "2026-12-18T19:03:04Z",
+    "category": "technical",
+    "sections": [
+     "github",
+     "toip"
+    ]
+   }
+  ],
+  "ecosystem_new": [],
+  "ecosystem_active": [
+   {
+    "repo": "lambdasistemi/cardano-keri",
+    "url": "https://github.com/lambdasistemi/cardano-keri",
+    "description": "KERI AID on Cardano: self-certifying identifiers with pre-rotation for on-chain credential anchoring",
+    "stars": 2,
+    "language": "HTML",
+    "created": "2026-07-07T18:18:39Z",
+    "pushed": "2026-12-28T11:30:45Z",
+    "topics": [
+     "aiken",
+     "cardano",
+     "haskell",
+     "identity",
+     "keri",
+     "self-certifying-identifiers",
+     "vlei"
+    ]
+   },
+   {
+    "repo": "paolino/keri-hs",
+    "url": "https://github.com/paolino/keri-hs",
+    "description": "KERI (Key Event Receipt Infrastructure) library in Haskell",
+    "stars": 0,
+    "language": "Haskell",
+    "created": "2026-02-19T10:53:26Z",
+    "pushed": "2026-12-26T12:30:34Z",
+    "topics": [
+     "cesr",
+     "cryptography",
+     "haskell",
+     "keri",
+     "key-management"
+    ]
+   },
+   {
+    "repo": "paolino/keri-purs",
+    "url": "https://github.com/paolino/keri-purs",
+    "description": "KERI-based collective purchasing",
+    "stars": 0,
+    "language": "PureScript",
+    "created": "2026-02-19T12:33:33Z",
+    "pushed": "2026-12-24T15:55:38Z",
+    "topics": [
+     "collective-purchasing",
+     "halogen",
+     "keri",
+     "purescript"
+    ]
+   }
+  ],
+  "totals": {
+   "commits": 1,
+   "merged_prs": 0,
+   "opened_issues": 10,
+   "releases": 0
+  }
+ },
+ "digest": null,
+ "ai": {
+  "model": "gpt-4.1-mini",
+  "calls": 0,
+  "enabled": false,
+  "error": null
+ }
+}
