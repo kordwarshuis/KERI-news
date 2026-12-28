@@ -275,6 +275,7 @@ news:
   google:
     params: {hl: en-US, gl: US, ceid: 'US:en'}
     queries:
+      - q: 'site:linkedin.com/posts (KERI OR "Key Event Receipt Infrastructure" OR vLEI)'
       - q: '"Key Event Receipt Infrastructure"'
         trust: true
       - q: '"KERI" identity'
@@ -294,6 +295,7 @@ news:
       - q: '"KERI" interview'
   bing:
     queries:
+      - q: 'site:linkedin.com/posts (KERI OR "Key Event Receipt Infrastructure" OR vLEI)'
       - q: '"Key Event Receipt Infrastructure"'
         trust: true
       - q: '"KERI" identity'

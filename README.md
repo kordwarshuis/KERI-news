@@ -21,7 +21,7 @@ Every update run covers the period since the previous run. Each run is archived 
 | Blog posts | Are there new relevant blog posts? | Foundation, company and Medium tag feeds |
 | Security & identity news | Is KERI mentioned in important security and identity news? | Security and identity press feeds, scanned for KERI mentions; stories without a mention are shown as context with themes |
 | Mainstream news | Was KERI in the mainstream news? | Google News and Bing News searches, matched against a list of mainstream outlets |
-| Other coverage | Where else was KERI mentioned? | Trade press and Hacker News |
+| Other coverage | Where else was KERI mentioned? | Trade press, LinkedIn posts indexed by Google News or Bing News, and Hacker News |
 
 Every item is also labelled **Technical** (specs, protocol, research, standards, and the code and software that implement them) or **Organisational** (foundation, governance, community, events, adoption, policy, press). The dashboard can be filtered by these categories and searched.
 
@@ -121,5 +121,6 @@ Models that do not accept `temperature`, `max_tokens` or JSON mode (such as reas
 
 - X/Twitter and Bluesky search need paid or authenticated APIs and are not included.
 - News search depends on the Google News and Bing News RSS feeds; their coverage of small outlets varies.
+- LinkedIn has no public RSS feed here; LinkedIn posts appear only when Google News or Bing News indexes and returns them.
 - The KERI Foundation YouTube RSS feed is sometimes unavailable (HTTP 503); this shows as a failed feed for that run, and the next run fetches the missed period.
 - AI summaries can be wrong. They are labelled, and the digest links to the items it is based on.
