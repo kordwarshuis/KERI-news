@@ -35,6 +35,7 @@ class RenderTest(unittest.TestCase):
 
             index = (out / "index.html").read_text()
             self.assertIn("GLEIF &amp; &lt;partners&gt; issue vLEI", index)
+            self.assertIn('href="https://n.example/1" target="_blank" rel="noopener noreferrer"', index)
             self.assertIn('id="mainstream"', index)
             self.assertIn("runs/2026-12-08T0700Z/index.html", index)
             self.assertTrue((out / "runs" / "2026-12-08T0700Z" / "index.html").exists())

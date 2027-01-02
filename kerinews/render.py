@@ -10,6 +10,8 @@ from pathlib import Path
 from typing import Any
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup
+from urllib.parse import urlsplit
 
 from . import __version__, archive, util
 from .config import CATEGORIES, ROOT, Config
@@ -34,7 +36,17 @@ def make_env() -> Environment:
     env.filters["datetime"] = lambda v: fmt_date(v, True)
     env.filters["domain"] = util.domain
     env.filters["plural"] = util_plural
+    env.globals["external_attrs"] = external_attrs
     return env
+
+
+def external_attrs(url: Any) -> Markup:
+    if not isinstance(url, str):
+        return Markup("")
+    parsed = urlsplit(url)
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return Markup("")
+    return Markup(' target="_blank" rel="noopener noreferrer"')
 
 
 def run_summary(run: dict[str, Any]) -> dict[str, Any]:

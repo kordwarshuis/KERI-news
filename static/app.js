@@ -1,3 +1,17 @@
+// Open external links in a new tab, including links added outside the templates.
+document.querySelectorAll("a[href]").forEach((link) => {
+  try {
+    const url = new URL(link.href, window.location.href);
+    if ((url.protocol === "http:" || url.protocol === "https:") && url.origin !== window.location.origin) {
+      link.target = "_blank";
+      const rel = new Set((link.getAttribute("rel") || "").split(/\s+/).filter(Boolean));
+      rel.add("noopener");
+      rel.add("noreferrer");
+      link.setAttribute("rel", Array.from(rel).join(" "));
+    }
+  } catch (_) {}
+});
+
 // Category filter chips and free-text search for a KERI News run page.
 (function () {
   const chips = document.querySelectorAll(".chip[data-filter]");

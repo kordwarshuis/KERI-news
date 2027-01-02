@@ -27,7 +27,7 @@
   <p class="headline">{{ run.digest.headline }}</p>
   {% if run.digest.watch %}
   <h3 id="worth-watching">Worth watching {{ anchor("worth-watching", "Worth watching") }}</h3>
-  <ul>{% for b in run.digest.watch %}<li>{{ b.text }}{% for l in b.links %} <a class="ref" href="{{ l.url }}" title="{{ l.title }}">[{{ loop.index }}]</a>{% endfor %}</li>{% endfor %}</ul>
+  <ul>{% for b in run.digest.watch %}<li>{{ b.text }}{% for l in b.links %} <a class="ref" href="{{ l.url }}"{{ external_attrs(l.url) }} title="{{ l.title }}">[{{ loop.index }}]</a>{% endfor %}</li>{% endfor %}</ul>
   {% endif %}
 </section>
 {% endif %}
@@ -63,11 +63,11 @@
       <p class="muted">{{ c.description }}</p>
       {% if c.bullets %}
         <span class="ai-label">AI-generated</span>
-        <ul class="bullets">{% for b in c.bullets %}<li>{{ b.text }}{% for l in b.links %} <a class="ref" href="{{ l.url }}" title="{{ l.title }}">[{{ loop.index }}]</a>{% endfor %}</li>{% endfor %}</ul>
+        <ul class="bullets">{% for b in c.bullets %}<li>{{ b.text }}{% for l in b.links %} <a class="ref" href="{{ l.url }}"{{ external_attrs(l.url) }} title="{{ l.title }}">[{{ loop.index }}]</a>{% endfor %}</li>{% endfor %}</ul>
       {% else %}
         <ul class="bullets">
-        {% for i in c.top %}<li><a href="{{ i.url }}">{{ i.title|truncate(100) }}</a> <span class="muted">{{ i.date|date }}</span></li>{% endfor %}
-        {% if c.repos %}<li>Most active code: {% for r in c.repos[:4] %}<a href="{{ r.url }}">{{ r.repo.split('/')[1] }}</a> ({{ r.commits }} commits){% if not loop.last %}, {% endif %}{% endfor %}</li>{% endif %}
+        {% for i in c.top %}<li><a href="{{ i.url }}"{{ external_attrs(i.url) }}>{{ i.title|truncate(100) }}</a> <span class="muted">{{ i.date|date }}</span></li>{% endfor %}
+        {% if c.repos %}<li>Most active code: {% for r in c.repos[:4] %}<a href="{{ r.url }}"{{ external_attrs(r.url) }}>{{ r.repo.split('/')[1] }}</a> ({{ r.commits }} commits){% if not loop.last %}, {% endif %}{% endfor %}</li>{% endif %}
         {% if not c.top and not c.repos %}<li class="muted">Nothing in this category.</li>{% endif %}
         </ul>
       {% endif %}
@@ -85,7 +85,7 @@
 
   {% if sec.id == 'business' and companies %}
   <details class="eco"><summary>Companies followed ({{ companies|length }})</summary>
-    <p>{% for c in companies %}{% if c.url %}<a class="chip-static" href="{{ c.url }}" rel="noopener">{{ c.name }}</a>{% else %}<span class="chip-static">{{ c.name }}</span>{% endif %}{% endfor %}</p>
+    <p>{% for c in companies %}{% if c.url %}<a class="chip-static" href="{{ c.url }}"{{ external_attrs(c.url) }}>{{ c.name }}</a>{% else %}<span class="chip-static">{{ c.name }}</span>{% endif %}{% endfor %}</p>
   </details>
   {% endif %}
 
@@ -99,15 +99,15 @@
       {% for r in gh.active_repos %}
       <tr class="item" data-category="{{ r.category }}" data-search="{{ (r.repo ~ ' ' ~ r.description ~ ' ' ~ (r.merged_prs|map(attribute='title')|join(' ')))|lower }}">
         <td data-sort="{{ r.repo|lower }}">
-          <a href="{{ r.url }}"><strong>{{ r.repo }}</strong></a>{% if r.new %} <span class="badge new">new</span>{% endif %}
+          <a href="{{ r.url }}"{{ external_attrs(r.url) }}><strong>{{ r.repo }}</strong></a>{% if r.new %} <span class="badge new">new</span>{% endif %}
           {% if r.description %}<div class="muted small">{{ r.description|truncate(120) }}</div>{% endif %}
           {% if r.merged_prs or r.commit_samples or r.releases or r.opened_issues %}
           <details><summary>Details</summary>
-            {% if r.releases %}<h5>Releases</h5><ul>{% for x in r.releases %}<li><a href="{{ x.url }}">{{ x.name }}</a> <span class="muted">{{ x.date|date }}</span></li>{% endfor %}</ul>{% endif %}
-            {% if r.merged_prs %}<h5>Merged pull requests</h5><ul>{% for x in r.merged_prs[:15] %}<li><a href="{{ x.url }}">#{{ x.number }} {{ x.title }}</a> <span class="muted">{{ x.author }}</span></li>{% endfor %}{% if r.merged_prs|length > 15 %}<li class="muted">…and {{ r.merged_prs|length - 15 }} more</li>{% endif %}</ul>{% endif %}
-            {% if r.opened_prs %}<h5>New open pull requests</h5><ul>{% for x in r.opened_prs[:10] %}<li><a href="{{ x.url }}">#{{ x.number }} {{ x.title }}</a></li>{% endfor %}</ul>{% endif %}
-            {% if r.opened_issues %}<h5>New issues</h5><ul>{% for x in r.opened_issues[:10] %}<li><a href="{{ x.url }}">#{{ x.number }} {{ x.title }}</a>{% if x.state == 'CLOSED' %} <span class="muted">(closed)</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
-            {% if r.commit_samples %}<h5>Recent commits</h5><ul>{% for x in r.commit_samples %}<li><a href="{{ x.url }}">{{ x.title|truncate(110) }}</a></li>{% endfor %}</ul>{% endif %}
+            {% if r.releases %}<h5>Releases</h5><ul>{% for x in r.releases %}<li><a href="{{ x.url }}"{{ external_attrs(x.url) }}>{{ x.name }}</a> <span class="muted">{{ x.date|date }}</span></li>{% endfor %}</ul>{% endif %}
+            {% if r.merged_prs %}<h5>Merged pull requests</h5><ul>{% for x in r.merged_prs[:15] %}<li><a href="{{ x.url }}"{{ external_attrs(x.url) }}>#{{ x.number }} {{ x.title }}</a> <span class="muted">{{ x.author }}</span></li>{% endfor %}{% if r.merged_prs|length > 15 %}<li class="muted">…and {{ r.merged_prs|length - 15 }} more</li>{% endif %}</ul>{% endif %}
+            {% if r.opened_prs %}<h5>New open pull requests</h5><ul>{% for x in r.opened_prs[:10] %}<li><a href="{{ x.url }}"{{ external_attrs(x.url) }}>#{{ x.number }} {{ x.title }}</a></li>{% endfor %}</ul>{% endif %}
+            {% if r.opened_issues %}<h5>New issues</h5><ul>{% for x in r.opened_issues[:10] %}<li><a href="{{ x.url }}"{{ external_attrs(x.url) }}>#{{ x.number }} {{ x.title }}</a>{% if x.state == 'CLOSED' %} <span class="muted">(closed)</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
+            {% if r.commit_samples %}<h5>Recent commits</h5><ul>{% for x in r.commit_samples %}<li><a href="{{ x.url }}"{{ external_attrs(x.url) }}>{{ x.title|truncate(110) }}</a></li>{% endfor %}</ul>{% endif %}
           </details>
           {% endif %}
         </td>
@@ -126,7 +126,7 @@
     {% endif %}
     {% if gh.ecosystem_active %}
     <details class="eco"><summary>Other KERI-tagged repositories with activity ({{ gh.ecosystem_active|length }})</summary>
-      <ul>{% for r in gh.ecosystem_active %}<li><a href="{{ r.url }}">{{ r.repo }}</a>{% if r.language %} <span class="muted">{{ r.language }}</span>{% endif %}{% if r.description %} — {{ r.description|truncate(120) }}{% endif %}</li>{% endfor %}</ul>
+      <ul>{% for r in gh.ecosystem_active %}<li><a href="{{ r.url }}"{{ external_attrs(r.url) }}>{{ r.repo }}</a>{% if r.language %} <span class="muted">{{ r.language }}</span>{% endif %}{% if r.description %} — {{ r.description|truncate(120) }}{% endif %}</li>{% endfor %}</ul>
     </details>
     {% endif %}
   {% endif %}
@@ -141,7 +141,7 @@
       {% for m in run.upcoming_meetings %}
       <tr><td class="nowrap">{{ m.date|datetime }}</td><td>{{ m.title }}{% if m.status in ('cancelled', 'canceled', 'postponed', 'tentative') %} <span class="badge warn">{{ m.status }}</span>{% endif %}</td>
         <td>{{ m.topic }}{% if m.speakers %} <span class="muted">— {{ m.speakers }}</span>{% endif %}</td>
-        <td>{% if m.join_url %}<a href="{{ m.join_url }}">Join</a>{% else %}<a href="{{ m.source_url }}">Details</a>{% endif %}</td></tr>
+        <td>{% if m.join_url %}<a href="{{ m.join_url }}"{{ external_attrs(m.join_url) }}>Join</a>{% else %}<a href="{{ m.source_url }}"{{ external_attrs(m.source_url) }}>Details</a>{% endif %}</td></tr>
       {% endfor %}
       </tbody>
     </table>
@@ -168,7 +168,7 @@
   <details class="context">
     <summary>Context: identity &amp; security stories this period without a KERI mention ({{ sc["items"]|length }} shown)</summary>
     <p class="muted">Themes: {% for k, v in sc.theme_counts.items() %}<span class="chip-static">{{ k }} · {{ v }}</span>{% endfor %}</p>
-    <ul>{% for c in sc["items"] %}<li><a href="{{ c.url }}">{{ c.title }}</a> <span class="muted">{{ c.outlet }} · {{ c.date|date }} · {{ c.themes|join(', ') }}</span></li>{% endfor %}</ul>
+    <ul>{% for c in sc["items"] %}<li><a href="{{ c.url }}"{{ external_attrs(c.url) }}>{{ c.title }}</a> <span class="muted">{{ c.outlet }} · {{ c.date|date }} · {{ c.themes|join(', ') }}</span></li>{% endfor %}</ul>
   </details>
   {% endif %}
 </section>
